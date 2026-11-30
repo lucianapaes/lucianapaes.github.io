@@ -53,7 +53,7 @@ header{position:relative;display:grid;justify-items:center;gap:clamp(36px,5vw,64
 
 /* home: a single picture with signs on it; no menu, no scroll */
 html.sp,html.sp body{height:100%;overflow:hidden}
-html.sp .name,html.sp .nav,html.sp footer{display:none}
+html.sp .name,html.sp .nav{display:none}
 html.sp header{position:absolute;inset:0 0 auto;margin:0;z-index:3;padding:inherit}
 html.sp .wrap{height:100%;padding-block:clamp(16px,3vw,32px)}
 html.sp main{height:100%}
@@ -186,8 +186,6 @@ mark.in{animation:mk .9s cubic-bezier(.3,.7,.3,1) .2s forwards}
 .hc p{color:var(--graphite);margin:0}
 .hend{margin-top:30px;font-family:var(--serif);font-size:1.25rem}
 
-footer{margin-top:clamp(120px,16vw,200px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--fog)}
-footer b{font-weight:400;color:var(--graphite)}
 
 @media (max-width:760px){
   .hero,.sec,.cs{grid-template-columns:1fr}
@@ -215,7 +213,6 @@ footer b{font-weight:400;color:var(--graphite)}
     <nav class="nav" id="nav"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
   </header>
   <main id="app"></main>
-  <footer><span id="f1"></span><span id="f2"></span></footer>
 </div>
 <script>
 const _x=0;
@@ -710,8 +707,7 @@ ch1:"Hard problems are my thing.",
 csub:"Tell me what you’re working on. I’m open to senior product design roles, consulting and early design partnerships.",
 hh:"Call me when…",
 hp:[["…nobody agrees on what the problem is.","I talk to the people, read the rules and come back with one definition everyone signs, plus a roadmap and the test cases."],["…a decision needs evidence to stand on.","I connect research to the choice on the table and write down the trade-offs, so the priority is easy to defend."],["…the design has to survive engineering.","I prototype in code next to engineers. I’ve shipped production code they reviewed, so handoff brings no surprises."],["…the rules are strict and the flow still has to feel good.","Legal, underwriting, regulation. I design flows that pass review and that people still enjoy using."]],
-hend:"If one of these sounds like your Tuesday, let’s talk.",
-f1:"© Lu Paes. Designed with research, strategy & evidence.",f2:"São Paulo, <b>Brazil</b>",photoAlt:"Photo of Lu Paes"},
+hend:"If one of these sounds like your Tuesday, let’s talk.", photoAlt:"Photo of Lu Paes"},
 pt:{kicker:"Lu Paes · Product designer sênior · São Paulo",
 h1:"Oi, eu sou a Lu. Desenho com pesquisa, estratégia e <span class=\"hl\">muito coração</span>.",
 sub:"Amo problema bagunçado, conversa de verdade e ver gente usando o que ajudei a construir. Ultimamente, também coloco código no ar junto com os engenheiros.",
@@ -731,8 +727,7 @@ ch1:"Problema difícil é a minha praia.",
 csub:"Me conta no que você está trabalhando. Estou aberta a vagas sênior de product design, consultorias e parcerias de design desde o começo.",
 hh:"Me chama quando…",
 hp:[["…ninguém concorda sobre qual é o problema.","Converso com as pessoas, leio as regras e volto com uma definição que todo mundo assina. Junto vêm um roadmap e os casos de teste."],["…a decisão precisa de evidência pra se sustentar.","Ligo a pesquisa à escolha que está na mesa e escrevo os trade-offs. Assim a prioridade fica fácil de defender."],["…o design precisa sobreviver à engenharia.","Prototipo em código, ao lado dos engenheiros. Já coloquei em produção código revisado por eles. Na entrega, ninguém leva susto."],["…as regras são rígidas e o fluxo ainda precisa ser gostoso de usar.","Jurídico, subscrição, regulação. Desenho fluxos que passam na revisão e que as pessoas gostam de usar."]],
-hend:"Se você se viu em algum desses, bora conversar.",
-f1:"© Lu Paes. Feito com pesquisa, estratégia e evidência.",f2:"São Paulo, <b>Brasil</b>",photoAlt:"Foto de Lu Paes"}};
+hend:"Se você se viu em algum desses, bora conversar.", photoAlt:"Foto de Lu Paes"}};
 const I={en:{nav:["Work","About","Contact"],back:"Work",next:"Next case",open:"open",read:"read the case",copy:"Copy",copied:"Copied",cta:"Let’s talk",sec:["The problem","My role","How I got there","Key decisions","What happened","What I learned"],ins:"Instead of",bec:"Because"},
 pt:{nav:["Trabalhos","Sobre","Contato"],back:"Trabalhos",next:"Próximo case",open:"abrir",read:"ler o case",copy:"Copiar",copied:"Copiado",cta:"Bora conversar",sec:["O problema","Meu papel","Como cheguei lá","Decisões-chave","O que aconteceu","O que aprendi"],ins:"Em vez de",bec:"Porque"}};
 const META={wanda:["Insurtech · Internal tools","Insurtech · Ferramentas internas"],inspections:["Insurtech · Internal tools","Insurtech · Ferramentas internas"],assist:["Insurtech · Mobile app","Insurtech · App mobile"],annual:["Insurtech · Car insurance","Insurtech · Seguro auto"],renewal:["Insurtech · Car insurance","Insurtech · Seguro auto"],assessorias:["Insurtech · Car insurance","Insurtech · Seguro auto"],account:["Insurtech · Car insurance","Insurtech · Seguro auto"],onboarding:["Insurtech · Car insurance","Insurtech · Seguro auto"],itau:["Banking · Debt recovery","Banco · Recuperação de dívida"],nestle:["Consumer goods","Bens de consumo"],santander:["Banking · Loyalty","Banco · Fidelidade"]};
@@ -789,7 +784,7 @@ function render(){
   document.documentElement.classList.toggle("sp",!c&&!route);
   app.innerHTML=c?view(L,c):route==="about"?about(L):route==="contact"?contact(L):route==="work"?home(L):splash(L);
   document.querySelectorAll("#nav a").forEach((a,i)=>{a.textContent=L.nav[i];a.setAttribute("aria-current",(i===0&&(c||route==="work"))||(i===1&&route==="about")||(i===2&&route==="contact")?"page":"false")});
-  document.getElementById("f1").textContent=x.f1;document.getElementById("f2").innerHTML=x.f2;
+  
   document.title=(c?c.title:route==="about"?x.ah:route==="contact"?L.nav[2]:route==="work"?L.nav[0]:"Lu Paes, senior product designer")+(c||route?" | Lu Paes":"");
   window.scrollTo(0,0);reset();
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.6});
