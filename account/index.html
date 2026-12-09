@@ -69,11 +69,11 @@ html.sp main{height:100%}
 .s1{left:6%;top:31%}
 .s2{left:41%;top:58%;transform:rotate(-90deg);transform-origin:left top}
 .s3{right:5%;top:22%}
-.splash .id{margin:0;max-width:none;text-align:center;font:500 .82rem/1.5 var(--grot);letter-spacing:.22em;text-transform:uppercase;color:var(--ink)}
+.splash .id{margin:0;max-width:none;text-align:center;font:500 .95rem/1.5 var(--grot);letter-spacing:.22em;text-transform:uppercase;color:var(--ink)}
 html.sp .lang{position:absolute;top:calc(clamp(16px,3vw,32px) + 14px);right:calc(max(20px,env(safe-area-inset-right,0px)) + 14px);background:var(--wall);padding:0 6px}
 @media (min-width:761px){html.sp .lang{right:calc(max(36px,env(safe-area-inset-right,0px)) + 14px)}}
 @media (min-width:761px){.wrap{padding-left:max(36px,env(safe-area-inset-left,0px));padding-right:max(36px,env(safe-area-inset-right,0px))}.lang{top:-8px}}
-@media (max-width:760px){.s1{left:4%}.s3{right:4%}.s2{left:36%}}
+@media (max-width:760px){.s1{left:4%}.s3{right:4%}.s2{left:30%;top:60%;transform:none}}
 
 /* type */
 h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
@@ -105,9 +105,9 @@ mark.in{animation:mk .9s cubic-bezier(.3,.7,.3,1) .2s forwards}
 .feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(64px,8vw,104px) clamp(32px,6vw,96px)}
 .feat a{display:grid;gap:12px;align-content:start}
 .cover{display:block;position:relative;background:var(--frame)}
-.cover .num{position:absolute;left:7%;top:9%;display:grid;gap:8px}
-.cover .num b{font:italic 400 clamp(1.9rem,4vw,3.1rem)/1 var(--serif);letter-spacing:-.01em}
-.cover .num i{font:500 var(--label)/1.4 var(--grot);font-style:normal;letter-spacing:.22em;text-transform:uppercase;color:var(--graphite)}
+.cover .num{position:absolute;left:7%;top:9%;display:grid;gap:12px}
+.cover .num b{font:400 clamp(2.25rem,4.6vw,3.75rem)/.95 var(--grot);letter-spacing:-.035em;font-variant-numeric:tabular-nums;margin-left:-.04em}
+.cover .num i{font:400 clamp(.875rem,1.1vw,.9375rem)/1.35 var(--grot);font-style:normal;letter-spacing:-.005em;color:#5E5E5E}
 .cover svg{display:block;width:100%;height:auto}
 .cover .f{fill:var(--ink)}
 .cover .s{fill:none;stroke:var(--ink);stroke-width:1.2}
@@ -126,8 +126,8 @@ mark.in{animation:mk .9s cubic-bezier(.3,.7,.3,1) .2s forwards}
 .mini small{grid-row:1;grid-column:2;text-align:right;color:var(--graphite)}
 .mini .d{grid-row:2;grid-column:1;color:var(--graphite);font-size:.92rem}
 
-.mini .nw{white-space:nowrap}
-.mini .nw::after{content:"";display:inline-block;width:.9em;height:.9em;vertical-align:-.1em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 8h11M9 3.5 13.5 8 9 12.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 8h11M9 3.5 13.5 8 9 12.5'/%3E%3C/svg%3E") center/contain no-repeat;margin-left:.45em;color:var(--graphite)}
+.mini .nw,.feat .nw{white-space:nowrap}
+.mini .nw::after,.feat .nw::after{content:"";display:inline-block;width:.9em;height:.9em;vertical-align:-.1em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 8h11M9 3.5 13.5 8 9 12.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 8h11M9 3.5 13.5 8 9 12.5'/%3E%3C/svg%3E") center/contain no-repeat;margin-left:.45em;color:var(--graphite)}
 .mini a:hover .nw::after{color:var(--ink)}
 .mini a:hover .t{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 
@@ -189,7 +189,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-tou
 .shot figcaption{font-size:.8rem;color:var(--graphite);max-width:60ch}
 .decs{display:grid;gap:0;border-top:1px solid var(--line)}
 .dec{padding:22px 0;border-bottom:1px solid var(--line)}
-.dec b{display:block;font-weight:500;margin-bottom:10px}
+.dec .db{display:block;font:inherit;font-weight:500;margin:0 0 10px}
 .dec p{margin:0 0 8px;color:var(--graphite);max-width:60ch}
 .dec .shot{margin:26px 0 8px}
 .lshot{margin-top:64px}
@@ -262,10 +262,35 @@ html.sp .ft{display:none}
   .tl p{grid-template-columns:1fr}
   .tl i{grid-column:1}
   .mini a{grid-template-columns:1fr;gap:6px}
-  .cover .num{position:static;padding:18px 7% 22px}
+  .cover{display:flex;flex-direction:column}
+  .cover .num{position:static;order:-1;padding:22px 7% 4px}
   .mini .t,.mini small,.mini .d{grid-column:1;grid-row:auto;text-align:left}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}mark{background-size:100% .5em}.bar::after{width:var(--w)}}
+
+/* praise: testimonials on About */
+.praise .pl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,48px)}
+.praise .pl li{margin:0;padding:22px 0 24px;border-top:1px solid var(--line)}
+.praise .pl li.lq{grid-column:1/-1;padding:28px 0 32px}
+.praise figure{margin:0}
+.praise blockquote{margin:0;font:400 1rem/1.5 var(--serif);letter-spacing:-.005em;color:var(--graphite);text-wrap:pretty;text-indent:-.42em;max-width:46ch}
+.praise .lq blockquote{font-size:clamp(1.2rem,2vw,1.5rem);line-height:1.4;letter-spacing:-.012em;color:var(--ink);max-width:40ch}
+@supports (hanging-punctuation:first){.praise blockquote{text-indent:0;hanging-punctuation:first}}
+.praise figcaption{margin-top:14px;font:500 .75rem/1.4 var(--grot);letter-spacing:.16em;text-transform:uppercase;color:var(--graphite)}
+.praise .lq figcaption{margin-top:18px}
+@media (max-width:640px){.praise .pl{grid-template-columns:minmax(0,1fr)}}
+/* "From research to code": greys with hierarchy */
+.rc .spec b{color:#3A3A3A;font-weight:500}
+.rc .spec p{color:var(--graphite)}
+.rc .kit{margin-top:48px}
+.rc .chips{color:#3A3A3A}
+.rc .ai li{color:var(--graphite)}
+.rc .ai li::before{background:var(--fog)}
+
+/* critique fixes */
+#work .wh{max-width:26ch;margin:0 0 clamp(72px,9vw,120px)}
+html.ct .ft{display:none}
+@media (max-width:760px){.splash .id{font-size:.82rem}}
 </style>
 <script data-goatcounter="https://lupaes.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -336,7 +361,7 @@ role:"I was the only designer on the project. I defined the scope with the produ
 happ:"Brokers had already told me what makes them act",
 app:"Months earlier, I had interviewed brokers, and three things stuck with me: they leave renewals for the last minute, they always shop around again and commission is what gets them moving. So the design had to do the boring part for them: prepare the offer, show it next to last year’s price and keep their commission in sight. Before drawing anything, I settled the tricky cases one by one, like a new car or a late renewal.",
 hdec:"Make renewing the easy path",
-shots:[["/img/renewal-one-click.png","Renewal screen with last year’s and this year’s price side by side, a commission slider and the policy data already filled in","The one-click screen. The broker sees last year’s price next to this year’s, adjusts commission and sends. Sample data."],["/img/renewal-list.png","Renewals page listing policies with status and days left until expiry","The renewals page, ranked by days left until expiry. Customer details are blurred."],["/img/renewal-competition.png","Alert saying other brokers are quoting the broker’s customers, with a customer card and the broker’s advantages: lower price, commission range and one-click renewal","When other brokers start quoting customers from the broker’s book, the portal flags it and shows what the broker gains by renewing now. Sample data.","narrow"],["/img/renewal-commission.png","Commission opportunity alert with eligible renewals, current and potential earnings, options of +3%, +5% recommended and +7%, and a button to apply to all eligible renewals","The commission opportunity: the portal finds renewals with room for a higher commission, recommends an increase and applies it to all of them at once. Sample data.","narrow"]],
+shots:[["/img/renewal-one-click.png","Renewal screen with last year’s and this year’s price side by side, a commission slider and the policy data already filled in","The one-click screen. The broker sees last year’s price next to this year’s, adjusts commission and sends. Sample data.","","","/img/renewal-one-click-inline.png"],["/img/renewal-list.png","Renewals page listing policies with status and days left until expiry","The renewals page, ranked by days left until expiry. Customer details are blurred."],["/img/renewal-competition.png","Alert saying other brokers are quoting the broker’s customers, with cards for two customers, the broker’s advantages (lower price, commission range and one-click renewal) and answers to common questions","When other brokers start quoting customers from the broker’s book, the portal flags it and shows what the broker gains by renewing now. Sample data.","narrow","","/img/renewal-competition-inline.png"],["/img/renewal-commission.png","Commission opportunity alert with eligible renewals, current and potential earnings, options of +3%, +5% recommended and +7%, and a button to apply to all eligible renewals","The commission opportunity: the portal finds renewals with room for a higher commission, recommends an increase and applies it to all of them at once. Sample data.","narrow"],["/img/renewal-dashboard.png","Renewals dashboard with 47 pending renewals, R$ 42K in commission opportunity, a quick-access list of policies due in the next 7 days with one-click renewal and WhatsApp links, and AI-generated opportunities to protect the broker’s book and revenue","The renewals dashboard. Pending renewals and the commission at stake up top, the policies due this week ready to renew in one click, and opportunities flagged by AI on the side. Sample data."],["/img/renewal-year.png","A customer’s year in review, with points earned for driving well, vouchers redeemed, money saved, bonus class and what only Justos offers, plus a button to renew the policy","The customer’s year in review. Real numbers from the last 12 months give the broker something concrete to say when calling about the renewal. Sample data."]],
 dec:[["The system prepares the renewal. The broker just says yes.","Renewing automatically, with no one in the loop","The price can change, so a person has to own the decision. A renewals page lists policies by how soon they expire. One click opens the new offer next to the current one, already filled in."],
 ["Nudges that give brokers a reason to act now.","A plain to-do list","The portal warns when other brokers are quoting one of their customers. It also points out renewals where they could earn a bit more and still offer the best price."],
 ["A new car means a new quote.","Quietly editing the old offer","A different car or driver changes the risk, so the old price no longer holds. Small edits just update the offer."],
@@ -368,11 +393,11 @@ ref:"Building, not just designing, changed how I work. On launch day, the gap be
 {id:"assist",title:"A tow truck customers can watch arrive",pv:"Live tracking in the app",
 meta:"Product designer",
 card:"Someone stuck on the road can now watch the tow truck arrive in the app.",
-intro:"Roadside assistance was the service our customers used most, and the most urgent one. Ours relied on phone queues and gave no sign of when help would come. When the company switched to an on-demand towing network, I redesigned the assistance experience in the app, from the request to watching the tow truck arrive. It was my first project in insurance.",
-stats:[["5","of customers used roadside assistance each month, against 1.8% who filed a claim"],["70","of requests went through the phone, where we couldn’t see what was sent"]],
+intro:"Roadside assistance was the service our customers used most, and the most urgent one: each month 5% of them used it, against 1.8% who filed a claim. Ours relied on phone queues and gave no sign of when help would come. When the company switched to an on-demand towing network, I redesigned the assistance experience in the app, from the request to watching the tow truck arrive. It was my first project in insurance.",
+stats:[["17","estimated savings on assistance costs, from the proof of concept"],["Live","tow truck tracking in the app, from estimated arrival to the provider’s name"]],
 quote:"Someone stuck on the side of the road has one question: when does help arrive?",
 hctx:"Waiting on the roadside without a word",
-ctx:"Customers waited a long time just to get someone on the phone. Then many had no idea whether help would arrive in 30 minutes or in 3 hours, so they felt abandoned. With the old provider, the slowest 5% of requests waited about 15 hours. Most requests went through the phone, so we couldn’t control which solution was sent. The company decided to switch to an on-demand towing network, a kind of Uber for tow trucks, with a goal of having 95% of services arrive within 150 minutes.",
+ctx:"Customers waited a long time just to get someone on the phone. Then many had no idea whether help would arrive in 30 minutes or in 3 hours, so they felt abandoned. With the old provider, the slowest 5% of requests waited about 15 hours. About 70% of requests went through the phone, so we couldn’t control which solution was sent. The company decided to switch to an on-demand towing network, a kind of Uber for tow trucks, with a goal of having 95% of services arrive within 150 minutes.",
 hrole:"Product designer, in a pair with the operations PM",
 role:"I was the product designer for the app experience, working in a pair with the operations product manager. I ran the discovery on customer feedback, set the design criteria, designed the request and tracking flows and planned how to validate them.",
 happ:"What people stuck on the road actually ask for",
@@ -568,7 +593,7 @@ role:"Fui a única designer do projeto. Defini o escopo com o gerente de produto
 happ:"Os corretores já tinham me contado o que faz eles agirem",
 app:"Meses antes, eu tinha entrevistado corretores. Três coisas não saíram da minha cabeça: eles deixam a renovação pra última hora, sempre cotam de novo e o que faz eles se mexerem é a comissão. Então o design precisava fazer a parte chata por eles: preparar a oferta, mostrar ao lado do preço do ano anterior e deixar a comissão à vista. Antes de desenhar qualquer coisa, resolvi um por um os casos difíceis, como carro novo ou renovação atrasada.",
 hdec:"Renovar tem que ser o caminho mais fácil",
-shots:[["/img/renewal-one-click.png","Tela de renovação com o preço do ano anterior ao lado do novo, slider de comissão e os dados da apólice já preenchidos","A tela de um clique. O corretor vê o preço do ano anterior ao lado do novo, ajusta a comissão e transmite. Dados fictícios."],["/img/renewal-list.png","Página de renovações com o status de cada apólice e os dias até o vencimento","A página de renovações, ordenada pelos dias até o vencimento. Os dados de clientes estão borrados."],["/img/renewal-competition.png","Aviso de que outros corretores estão cotando clientes da carteira, com o card de um cliente e as vantagens do corretor: preço menor, faixa de comissão e renovação em um clique","Quando outros corretores começam a cotar clientes da carteira, o portal avisa e mostra o que o corretor ganha renovando agora. Dados fictícios.","narrow"],["/img/renewal-commission.png","Aviso de oportunidade de comissão com renovações elegíveis, ganho atual e potencial, opções de +3%, +5% recomendado e +7% e um botão pra aplicar em todas as renovações elegíveis","A oportunidade de comissão: o portal encontra renovações com margem pra uma comissão maior, recomenda um aumento e aplica em todas de uma vez. Dados fictícios.","narrow"]],
+shots:[["/img/renewal-one-click.png","Tela de renovação com o preço do ano anterior ao lado do novo, slider de comissão e os dados da apólice já preenchidos","A tela de um clique. O corretor vê o preço do ano anterior ao lado do novo, ajusta a comissão e transmite. Dados fictícios.","","","/img/renewal-one-click-inline.png"],["/img/renewal-list.png","Página de renovações com o status de cada apólice e os dias até o vencimento","A página de renovações, ordenada pelos dias até o vencimento. Os dados de clientes estão borrados."],["/img/renewal-competition.png","Aviso de que outros corretores estão cotando clientes da carteira, com os cards de dois clientes, as vantagens do corretor (preço menor, faixa de comissão e renovação em um clique) e respostas a dúvidas comuns","Quando outros corretores começam a cotar clientes da carteira, o portal avisa e mostra o que o corretor ganha renovando agora. Dados fictícios.","narrow","","/img/renewal-competition-inline.png"],["/img/renewal-commission.png","Aviso de oportunidade de comissão com renovações elegíveis, ganho atual e potencial, opções de +3%, +5% recomendado e +7% e um botão pra aplicar em todas as renovações elegíveis","A oportunidade de comissão: o portal encontra renovações com margem pra uma comissão maior, recomenda um aumento e aplica em todas de uma vez. Dados fictícios.","narrow"],["/img/renewal-dashboard.png","Painel de renovações com 47 renovações pendentes, R$ 42 mil em oportunidade de comissão, acesso rápido às apólices que vencem nos próximos 7 dias com renovação em um clique e WhatsApp, e oportunidades geradas por IA para proteger a carteira e a receita do corretor","O painel de renovações. No topo, as renovações pendentes e a comissão em jogo; no meio, as apólices que vencem na semana, prontas pra renovar em um clique; ao lado, oportunidades apontadas pela IA. Dados fictícios."],["/img/renewal-year.png","Resumo do ano de um cliente, com pontos ganhos por dirigir bem, vouchers resgatados, valor economizado, classe de bônus e o que só a Justos oferece, e um botão pra renovar a apólice","O resumo do ano do cliente. Números reais dos últimos 12 meses dão ao corretor algo concreto pra falar na conversa de renovação. Dados fictícios."]],
 dec:[["O sistema prepara a renovação. O corretor só diz sim.","Renovar sozinho, sem ninguém no meio","O preço pode mudar, então uma pessoa precisa assumir a decisão. A página de renovações mostra as apólices por ordem de vencimento. Um clique abre a nova oferta ao lado da atual, já preenchida."],
 ["Avisos que dão ao corretor um motivo pra agir agora.","Uma lista simples de tarefas","O portal avisa quando outros corretores estão cotando um cliente dele. Também mostra renovações em que ele pode ganhar um pouco mais sem perder o melhor preço."],
 ["Carro novo pede cotação nova.","Mexer em silêncio na oferta antiga","Outro carro ou outro motorista muda o risco, então o preço antigo deixa de valer. Ajustes pequenos só atualizam a oferta."],
@@ -601,11 +626,11 @@ ref:"Construir, e não só desenhar, mudou meu jeito de trabalhar. No dia do lan
 assist:{title:"Um guincho que o cliente vê chegando",pv:"Rastreamento ao vivo no app",
 meta:"Product designer",
 card:"Quem está parado na estrada agora vê o guincho chegando pelo app.",
-intro:"A assistência 24h era o serviço que nossos clientes mais usavam e o mais urgente. A que a gente tinha dependia de fila no telefone e não dava nenhum sinal de quando a ajuda ia chegar. Quando a empresa trocou pra uma rede de guinchos sob demanda, redesenhei a experiência de assistência no app, do pedido até ver o guincho chegando. Foi meu primeiro projeto em seguros.",
-sc:["dos clientes usavam assistência por mês, contra 1,8% que abriram sinistro","dos pedidos passavam pelo telefone, sem a gente ver o que era enviado"],
+intro:"A assistência 24h era o serviço que nossos clientes mais usavam e o mais urgente: todo mês, 5% deles usavam, contra 1,8% que abriam sinistro. A que a gente tinha dependia de fila no telefone e não dava nenhum sinal de quando a ajuda ia chegar. Quando a empresa trocou pra uma rede de guinchos sob demanda, redesenhei a experiência de assistência no app, do pedido até ver o guincho chegando. Foi meu primeiro projeto em seguros.",
+sc:["de economia estimada nos custos de assistência, pela prova de conceito",["Ao vivo","rastreamento do guincho no app, da previsão de chegada ao nome do prestador"]],
 quote:"Quem está parado na estrada tem uma pergunta só: quando a ajuda chega?",
 hctx:"Esperando na estrada sem notícia",
-ctx:"O cliente esperava muito só pra ser atendido no telefone. Depois, muitos não sabiam se a ajuda chegaria em 30 minutos ou em 3 horas. Eles se sentiam abandonados. Com o fornecedor antigo, os 5% de pedidos mais lentos esperavam cerca de 15 horas. A maioria dos pedidos passava pelo telefone, então a gente não controlava qual solução era enviada. A empresa decidiu trocar pra uma rede de guinchos sob demanda, uma espécie de Uber dos guinchos. A meta era 95% dos atendimentos chegarem em até 150 minutos.",
+ctx:"O cliente esperava muito só pra ser atendido no telefone. Depois, muitos não sabiam se a ajuda chegaria em 30 minutos ou em 3 horas. Eles se sentiam abandonados. Com o fornecedor antigo, os 5% de pedidos mais lentos esperavam cerca de 15 horas. Cerca de 70% dos pedidos passavam pelo telefone, então a gente não controlava qual solução era enviada. A empresa decidiu trocar pra uma rede de guinchos sob demanda, uma espécie de Uber dos guinchos. A meta era 95% dos atendimentos chegarem em até 150 minutos.",
 hrole:"Product designer, em dupla com o PM de operações",
 role:"Fui a product designer da experiência no app, em dupla com o gerente de produto de operações. Conduzi a discovery com o feedback dos clientes, defini os critérios de design, desenhei os fluxos de pedido e acompanhamento e planejei como validar.",
 happ:"O que quem está parado na estrada realmente pede",
@@ -756,7 +781,7 @@ const X={
 en:{kicker:"Lu Paes · Senior product designer · São Paulo",
 h1:"Hi, I’m Lu. I design with research, strategy and <span class=\"hl\">a lot of heart</span>.",
 sub:"I love complex problems, real conversations and seeing people use what I helped build. Lately, I also ship code next to engineers.",
-sh1:"Featured work",sh2:"More work",sh3:"How I work",bgl:"From design consulting to building with engineers.",
+sh1:"Selected work",sh2:"More work",sh3:"How I work",bgl:"From design consulting to building with engineers.",
 kit:{"lead": "Sticky notes, code and a lot of conversations.", "g": [["Things I love making", ["Service blueprints", "Journey maps", "Prototypes in code", "Design system components", "Product specs"]], ["Tools on my desk", ["Figma", "Claude Code", "SQL", "Amplitude", "Notion"]]], "aiT": "AI in my day to day", "ai": ["Claude Code to prototype and ship next to engineers.", "Claude to query data and pressure-test a decision.", "AI assistants to check business rules before anything ships.", "Claude Design to explore and share flows fast."]},
 more:"More about me",cta1:"Got a tricky product problem? I’m in.",cta2:"Open to senior product design roles and consulting.",
 ak:"Profile",ah:"About",
@@ -766,7 +791,7 @@ born:"I was born in Belém, in the Brazilian Amazon. Today I live in São Paulo.
 tlh:"Career",tl:[["2024 – now","Product designer, Justos","Car insurance insurtech. Broker portal, customer app and back office."],["2022 – 2023","Experience designer, Thoughtworks","Product strategy consulting for Nestlé Brazil."],["2021 – 2022","Strategic product designer, Handmade Design","Service design consulting for Itaú, Santander Esfera and Porto Seguro."],["2017 – 2021","Content strategy and agency work","Content, CRM and account planning, in Belém and remote."]],
 exh:"Experience & domains",
 ex:[["Rules are my playground","In a regulated market, laws, risk limits and tax changes decide what a screen can say. I like that. A good constraint makes the design sharper."],["Internal tools and complex workflows","Back office, inspection queues, partner portals: tools people use all day. I design for the analyst with a long queue, not for the demo."],["Insurance from the inside","I design for brokers, drivers and the teams behind them. I turn dense insurance rules into flows brokers can sell and customers understand."],["Tangled journeys","Before insurance, I helped Nestlé, Itaú and Santander see their services the way customers do, with interviews, journeys and a lot of sticky notes."]],
-sph:"Practice & capabilities",
+sph:"From research to code",
 sp:[["UX research and discovery","Interviews, shadowing, reading real conversations, journey maps, service blueprints, jobs to be done and surveys. I organize what I learn before I open a layout."],["Product strategy","PRDs, priorities, trade-offs, roadmaps and success metrics, each with a clear definition."],["Product design","UX and UI for web and mobile in Figma: flows, states and edge cases, plus copy, prototypes, handoff and design QA. I also built and maintain the back office design system, a component library for our internal tools."],["AI-assisted prototyping and code","I prototype in real code and query data to test a decision before it ships. Engineers review what I write."]],
 aend:"Got a tricky product problem? I’m in.",
 ch1:"Hard problems are my thing.",
@@ -777,7 +802,7 @@ hend:"If one of these sounds like your Tuesday, let’s talk.", photoAlt:"Photo 
 pt:{kicker:"Lu Paes · Product designer sênior · São Paulo",
 h1:"Oi, eu sou a Lu. Desenho com pesquisa, estratégia e <span class=\"hl\">muito coração</span>.",
 sub:"Amo problema bagunçado, conversa de verdade e ver gente usando o que ajudei a construir. Ultimamente, também coloco código no ar junto com os engenheiros.",
-sh1:"Trabalhos em destaque",sh2:"Mais trabalhos",sh3:"Meu jeito de trabalhar",bgl:"Da consultoria de design a construir junto com engenheiros.",
+sh1:"Trabalhos selecionados",sh2:"Mais trabalhos",sh3:"Meu jeito de trabalhar",bgl:"Da consultoria de design a construir junto com engenheiros.",
 kit:{"lead": "Post-it, código e muita conversa.", "g": [["Artefatos que eu amo fazer", ["Blueprints de serviço", "Mapas de jornada", "Protótipos em código", "Componentes de design system", "Specs de produto"]], ["Ferramentas na minha mesa", ["Figma", "Claude Code", "SQL", "Amplitude", "Notion"]]], "aiT": "IA no meu dia a dia", "ai": ["Claude Code pra prototipar e colocar no ar junto com os engenheiros.", "Claude pra consultar dados e testar uma decisão antes de defender.", "Assistentes de IA pra checar regra de negócio antes de qualquer coisa ir pro ar.", "Claude Design pra explorar e compartilhar fluxos rápido."]},
 more:"Mais sobre mim",cta1:"Tem um desafio de produto daqueles? Tô dentro.",cta2:"Aberta a vagas sênior de product design e consultorias.",
 ak:"Perfil",ah:"Sobre",
@@ -787,7 +812,7 @@ born:"Nasci em Belém, na Amazônia brasileira. Hoje moro em São Paulo.",
 tlh:"Carreira",tl:[["2024 – hoje","Product designer, Justos","Insurtech de seguro auto. Portal do corretor, app do cliente e backoffice."],["2022 – 2023","Experience designer, Thoughtworks","Consultoria de estratégia de produto pra Nestlé Brasil."],["2021 – 2022","Strategic product designer, Handmade Design","Consultoria de service design pra Itaú, Santander Esfera e Porto Seguro."],["2017 – 2021","Estratégia de conteúdo e agência","Conteúdo, CRM e planejamento de contas, em Belém e remoto."]],
 exh:"Experiência e domínios",
 ex:[["Regra é meu playground","Em mercado regulado, a lei, o limite de risco e a mudança de imposto decidem o que uma tela pode dizer. Eu gosto disso. Uma boa restrição deixa o design mais afiado."],["Ferramentas internas e fluxos complexos","Backoffice, filas de vistoria, portais de parceiros: ferramentas que as pessoas usam o dia inteiro. Desenho pro analista com uma fila longa, não pra demo."],["Seguro por dentro","Desenho pra corretores, motoristas e os times por trás deles. Transformo regras densas de seguro em fluxos que o corretor vende e o cliente entende."],["Jornadas emboladas","Antes do seguro, ajudei Nestlé, Itaú e Santander a enxergar os próprios serviços do jeito que o cliente enxerga, com entrevistas, jornadas e muito post-it."]],
-sph:"Prática e capacidades",
+sph:"Da pesquisa ao código",
 sp:[["Pesquisa de UX e descoberta","Entrevistas, acompanhamento de operação, leitura de conversas reais, mapas de jornada, blueprints de serviço, jobs to be done e pesquisas. Organizo o que aprendo antes de abrir um layout."],["Estratégia de produto","PRDs, prioridades, trade-offs, roadmaps e métricas de sucesso, cada uma com uma definição clara."],["Product design","UX e UI pra web e mobile no Figma: fluxos, estados e casos de borda, além de textos, protótipos, handoff e QA de design. Também criei e mantenho o design system do backoffice, uma biblioteca de componentes pras nossas ferramentas internas."],["Protótipo e código com IA","Prototipo em código de verdade e consulto dados pra testar uma decisão antes de ela ir pro ar. Os engenheiros revisam o que escrevo."]],
 aend:"Tem um desafio de produto daqueles? Tô dentro.",
 ch1:"Problema difícil é a minha praia.",
@@ -801,9 +826,9 @@ pt:{nav:["Trabalhos","Sobre","Contato"],back:"Trabalhos",next:"Próximo case",wa
 const META={wanda:["Insurtech · Internal tools","Insurtech · Ferramentas internas"],inspections:["Insurtech · Internal tools","Insurtech · Ferramentas internas"],assist:["Insurtech · Mobile app","Insurtech · App mobile"],annual:["Insurtech · Car insurance","Insurtech · Seguro auto"],renewal:["Insurtech · Car insurance","Insurtech · Seguro auto"],assessorias:["Insurtech · Car insurance","Insurtech · Seguro auto"],account:["Insurtech · Car insurance","Insurtech · Seguro auto"],onboarding:["Insurtech · Car insurance","Insurtech · Seguro auto"],itau:["Banking · Debt recovery","Banco · Recuperação de dívida"],nestle:["Consumer goods","Bens de consumo"],santander:["Banking · Loyalty","Banco · Fidelidade"]};
 const KICK={en:"Senior product designer · Insurtech · São Paulo, Brazil",pt:"Product designer sênior · Insurtech · São Paulo, Brasil"};
 const WHEN={wanda:["2025–26","2025–26"],inspections:["2024","2024"],renewal:["Jan–Apr 2026","jan–abr 2026"],assessorias:["Aug–Oct 2026","ago–out 2026"],assist:["Dec 2023–Apr 2024","dez 2023–abr 2024"],account:["Jul–Oct 2026","jul–out 2026"],annual:["Mar–Jul 2025","mar–jul 2025"],onboarding:["Oct 2026 · 2 weeks","out 2026 · 2 semanas"],itau:["2021–22","2021–22"],nestle:["2023","2023"],santander:["2021–22","2021–22"]};
-const COVN={en:{renewal:["50.9%","renewed"],annual:["89%","of new sales"],assessorias:["1 month","rebuilt, with my code"],assist:["Live","tow truck on the map"]},pt:{renewal:["50,9%","renovadas"],annual:["89%","das vendas novas"],assessorias:["1 mês","refeito, com meu código"],assist:["Ao vivo","guincho no mapa"]}};
+const COVN={en:{renewal:["50.9%","renewal rate"],annual:["89%","of new sales"],assessorias:["1 month","rebuilt, with my code"],assist:["Live","tow truck on the map"]},pt:{renewal:["50,9%","taxa de renovação"],annual:["89%","das vendas novas"],assessorias:["1 mês","refeito, com meu código"],assist:["Ao vivo","guincho no mapa"]}};
 const HERO={wanda:1,inspections:1,renewal:0,assessorias:0,assist:0,account:1,annual:0,onboarding:0,itau:0,nestle:0,santander:0},PAIRS=["wanda","inspections"];
-const SHOTDEC={wanda:[1,1,2,2],inspections:[1,1,3,3],renewal:[0,0,1,1],assessorias:[0,0],assist:[1,0],account:[0,0,1,3],annual:[0],onboarding:[2],itau:[3],santander:[0]};
+const SHOTDEC={wanda:[1,1,2,2],inspections:[1,1,3,3],renewal:[0,0,1,1,0,1],assessorias:[0,0],assist:[1,0],account:[0,0,1,3],annual:[0],onboarding:[2],itau:[3],santander:[0]};
 const CV={en:"/Lu-Paes-CV.pdf",pt:"/Lu-Paes-CV-PT.pdf"};
 const COV={
 renewal:`<svg viewBox="0 0 640 400"><circle class="s" cx="320" cy="200" r="96"/><path class="f" d="M320,104 A96,96 0 0,0 320,296 Z"/></svg>`,
@@ -816,7 +841,7 @@ const pathRoute=()=>location.pathname.split("/").filter(Boolean)[0]||"";
 const qlang=new URLSearchParams(location.search).get("lang");
 let lang=(()=>{if(qlang==="pt"||qlang==="en"){try{localStorage.setItem("lang",qlang)}catch(_){}return qlang}try{const s=localStorage.getItem("lang");if(s==="pt"||s==="en")return s}catch(_){}return "en"})(),route=pathRoute();
 {const h=location.hash.slice(1);if(h&&!h.includes("goatcounter")){route=h;if(h==="work"||h==="about"||h==="contact"||CASES.some(c=>c.id===h))try{history.replaceState(null,"","/"+h+"/"+(lang==="pt"?"?lang=pt":""))}catch(_){}}}
-const CS=()=>lang==="pt"?CASES.map(c=>{const p=PT[c.id];return {...c,...p,stats:c.stats&&c.stats.map((s,i)=>[s[0],p.sc[i],s[2]])}}):CASES;
+const CS=()=>lang==="pt"?CASES.map(c=>{const p=PT[c.id];return {...c,...p,stats:c.stats&&c.stats.map((s,i)=>Array.isArray(p.sc[i])?p.sc[i]:[s[0],p.sc[i],s[2]])}}):CASES;
 const byId=id=>CS().find(c=>c.id===id);
 const isNum=n=>/^[\d.]+$/.test(n);
 const fmt=n=>{const s=lang==="pt"?String(n).replace(".",","):String(n);return isNum(n)?s+"%":s};
@@ -825,37 +850,36 @@ function splash(L){
   return `<section class="splash"><figure class="wall"><img draggable="false" src="/img/workspace.webp" alt="${lang==="pt"?"Mesa de trabalho da Lu":"Lu’s desk"}"><a class="sign s1" href="/work/">${L.nav[0]}</a><a class="sign s2" href="/about/">${L.nav[1]}</a><a class="sign s3" href="/contact/">${L.nav[2]}</a></figure><h1 class="id">${("Lu Paes · "+KICK[lang]).replace(/ · /g,"\u00a0· ")}</h1></section>`}
 function home(L){
   const x=X[lang],all=CS(),f=FEAT.map(byId),r=all.filter(c=>!FEAT.includes(c.id));
-  const row=c=>`<a href="/${c.id}/"><span class="cover" aria-hidden="true">${COV[c.id]}<span class="num"><b>${COVN[lang][c.id][0]}</b><i>${COVN[lang][c.id][1]}</i></span></span><small>${area(c)}</small><span class="t">${c.title}</span><span class="d">${c.card}</span><span class="r">${L.read}</span></a>`;
-  const mini=c=>`<a href="/${c.id}/"><small>${area(c)}</small><span class="t">${c.title.replace(/(\S+)$/,'<span class="nw">$1</span>')}</span><span class="d">${c.pv}</span></a>`;
-  return `<section class="sec" id="work" style="margin-top:0"><h1 class="vh">${L.nav[0]} · Lu Paes</h1><ol class="rows feat">${f.map(c=>`<li>${row(c)}</li>`).join("")}</ol></section>
+  const row=c=>`<a href="/${c.id}/"><span class="cover" aria-hidden="true">${COV[c.id]}<span class="num"><b>${COVN[lang][c.id][0]}</b><i>${COVN[lang][c.id][1]}</i></span></span><small>${area(c)}</small><h3 class="t">${c.title.replace(/(\S+)$/,'<span class="nw">$1</span>')}</h3><span class="d">${c.card}</span></a>`;
+  const mini=c=>`<a href="/${c.id}/"><small>${area(c)}</small><h3 class="t">${c.title.replace(/(\S+)$/,'<span class="nw">$1</span>')}</h3><span class="d">${c.pv}</span></a>`;
+  return `<section class="sec" id="work" style="margin-top:0"><h1 class="wh">${x.asum}</h1><h2 class="sh">${x.sh1}</h2><ol class="rows feat">${f.map(c=>`<li>${row(c)}</li>`).join("")}</ol></section>
 <section class="sec"><h2 class="sh">${x.sh2}</h2><ol class="rows mini">${r.map(c=>`<li>${mini(c)}</li>`).join("")}</ol></section>
-<section class="sec"><h2 class="sh">${x.sh3}</h2><p class="lead">${x.kit.lead}</p>
-<div class="kit">${x.kit.g.map(g=>`<div><h3>${g[0]}</h3><div class="chips">${g[1].map(t=>`<span>${t}</span>`).join("")}</div></div>`).join("")}<div><h3>${x.kit.aiT}</h3><ul class="ai">${x.kit.ai.map(t=>`<li>${t}</li>`).join("")}</ul></div></div>
-<p class="kmore"><a href="/about/">${x.more}</a></p></section>
 <section class="sec"><h2 class="lead">${x.cta1}</h2><p>${x.cta2}</p><a class="lk" href="/contact/">${L.cta}</a></section>`}
 function view(L,c){
   const all=[...FEAT.map(byId),...CS().filter(x=>!FEAT.includes(x.id))],i=all.findIndex(x=>x.id===c.id),n=all[(i+1)%all.length];
   const prof=x=>`<div class="prof">${x.map(p=>`<div><b>${p[0]}</b><span>${p[1]}</span><i>${p[2]}</i></div>`).join("")}</div>`;
   const sec=(l,h,t,x)=>t?`<section class="cs"><p class="cl">${l}</p><h2>${h||l}</h2><p>${t}</p>${x?prof(x):""}</section>`:"";
   const st=c.stats?`<div class="stats">${c.stats.map(s=>`<div class="stat"><b>${fmt(s[0])}</b><span>${s[2]?s[1].replace(/, (?=[^,]*$)/,"<br>"):s[1]}</span>${isNum(s[0])?`<i class="bar" aria-hidden="true" style="--w:${parseFloat(s[0])}%${s[2]?`;--was:${s[2]}%`:""}">${s[2]?`<em class="was"><small>${L.was} ${fmt(s[2])}</small></em>`:""}</i>`:""}</div>`).join("")}</div>`:"";
-  const fig=f=>/\.mp4$/.test(f[0])?`<figure class="shot vid"><video src="${f[0]}" poster="${f[0].replace(/\.mp4$/,"-poster.png")}" muted loop playsinline preload="metadata" aria-label="${f[1]}"></video><button type="button" class="vt" data-p="${L.pause}" data-a="${L.play}">${L.play}</button><figcaption>${f[2]}</figcaption></figure>`:`<figure class="shot${f[3]?" "+f[3]:""}">${f[4]?`<p class="shl">${f[4]}</p>`:""}<a href="${f[0]}" target="_blank" rel="noopener" draggable="false"><img src="${f[0]}" alt="${f[1]}" loading="lazy" draggable="false"></a><figcaption>${f[2]}</figcaption></figure>`;
+  const fig=f=>/\.mp4$/.test(f[0])?`<figure class="shot vid"><video src="${f[0]}" poster="${f[0].replace(/\.mp4$/,"-poster.png")}" muted loop playsinline preload="metadata" aria-label="${f[1]}"></video><button type="button" class="vt" data-p="${L.pause}" data-a="${L.play}">${L.play}</button><figcaption>${f[2]}</figcaption></figure>`:`<figure class="shot${f[3]?" "+f[3]:""}">${f[4]?`<p class="shl">${f[4]}</p>`:""}<a href="${f[0]}" target="_blank" rel="noopener" draggable="false"><img src="${f[5]||f[0]}" alt="${f[1]}" loading="lazy" draggable="false"></a><figcaption>${f[2]}</figcaption></figure>`;
   const hi=HERO[c.id],keep=PAIRS.includes(c.id),sd=(SHOTDEC[c.id]||[]).map((v,j)=>j===hi&&!keep?-1:v),shots=c.shots||[],at=k=>shots.filter((f,j)=>sd[j]===k).map(fig).join("");
-  const lead=hi!=null&&shots[hi]?`<section class="cs lshot">${fig([shots[hi][0],shots[hi][1],shots[hi][2],shots[hi][3]])}</section>`:"";
-  const dec=`<section class="cs"><p class="cl">${L.sec[3]}</p><h2>${c.hdec||L.sec[3]}</h2>${shots.filter((f,j)=>sd[j]==null&&j!==hi).map(fig).join("")}<div class="decs">${c.dec.map((d,k)=>`<div class="dec"><b>${d[0]}</b>${d[1]?`<p><span>${L.ins}</span>${d[1]}</p>`:""}<p><span>${L.bec}</span>${d[2]}</p>${at(k)}</div>`).join("")}</div></section>`;
+  const lead=hi!=null&&shots[hi]?`<section class="cs lshot">${fig([shots[hi][0],shots[hi][1],shots[hi][2],shots[hi][3],"",shots[hi][5]])}</section>`:"";
+  const dec=`<section class="cs"><p class="cl">${L.sec[3]}</p><h2>${c.hdec||L.sec[3]}</h2>${shots.filter((f,j)=>sd[j]==null&&j!==hi).map(fig).join("")}<div class="decs">${c.dec.map((d,k)=>`<div class="dec"><h3 class="db">${d[0]}</h3>${d[1]?`<p><span>${L.ins}</span>${d[1]}</p>`:""}<p><span>${L.bec}</span>${d[2]}</p>${at(k)}</div>`).join("")}</div></section>`;
   return `<section class="hero"><div><h1>${c.title}</h1><p class="meta">${WHEN[c.id][lang==="pt"?1:0]} · ${c.meta} · ${Math.max(1,Math.round([c.intro,c.ctx,c.role,c.app,c.out,c.ref,...c.dec.flat()].join(" ").replace(/<[^>]+>/g,"").split(/\s+/).length/220))} ${L.rt}</p><p class="sum">${c.intro}</p>${st}${c.quote?`<blockquote class="pq">${c.quote}</blockquote>`:""}</div></section>${lead}${sec(L.sec[0],c.hctx,c.ctx)}${sec(L.sec[1],c.hrole,c.role)}${sec(L.sec[2],c.happ,c.app,c.prof)}${dec}${sec(L.sec[4],c.hout,c.out)}${sec(L.sec[5],c.href,c.ref)}<section class="sec end"><a class="next" href="/${n.id}/"><span>${L.next}</span><b>${n.title}</b></a><p class="endl"><a class="lk" href="/work/">${L.all}</a><a class="lk" href="/contact/">${L.cta}</a></p></section>`}
+const PR={en:{h:"What people say",q:["“Took full ownership, went deep into 30+ cases, challenged initial solutions, and identified key areas to improve. Her commitment to truly understanding the problem made all the difference.”","“In less than a month the portal was live. Lu fixed everything directly in the code within a few hours, most of it in minutes.”","“Proved she can do the hard things: managing multiple stakeholders, adapting to a quarter full of changes.”","“Her leadership, communication and organization made a real difference on our team.”","“Showed genuine care for details and for people, ensuring flow and alignment across teams.”","“A drive to build things that matter, with real purpose.”"],r:["Product Lead · Justos Seguros","Product Manager · Justos Seguros","Head of Product & Design · Justos Seguros","Product Manager · Thoughtworks","Manager · Thoughtworks","Coordinator · Thoughtworks"]},pt:{h:"O que dizem",q:["“Assumiu o problema por inteiro, mergulhou em mais de 30 casos, questionou as soluções iniciais e identificou os pontos-chave de melhoria. Seu compromisso em entender de verdade o problema fez toda a diferença.”","“Em menos de um mês o portal estava no ar. A Lu corrigiu tudo direto no código em poucas horas, a maioria em minutos.”","“Mostrou que sabe fazer as coisas difíceis: lidar com muitas partes interessadas e se adaptar a um trimestre cheio de mudanças.”","“Sua liderança, comunicação e organização fizeram diferença de verdade no nosso time.”","“Mostrou um cuidado genuíno com os detalhes e com as pessoas, garantindo fluidez e alinhamento entre os times.”","“Uma vontade de criar coisas que importam, com propósito de verdade.”"],r:["Líder de Produto · Justos Seguros","Gerente de Produto · Justos Seguros","Head de Produto e Design · Justos Seguros","Gerente de Produto · Thoughtworks","Gestor · Thoughtworks","Coordenadora · Thoughtworks"]}};
+const praise=()=>{const p=PR[lang];return `<section class="sec praise" aria-labelledby="praise-h"><h2 class="sh" id="praise-h">${p.h}</h2><ul class="pl">${p.q.map((q,i)=>`<li${i<2?' class="lq"':""}><figure><blockquote>${q}</blockquote><figcaption>${p.r[i].replace(/&/g,"&amp;")}</figcaption></figure></li>`).join("")}</ul></section>`};
 function about(L){
   const x=X[lang];
   return `<section class="hero"><div>
 <div class="abh" style="margin-top:0"><figure class="ph"><div class="frame"><img src="${PHOTO}" alt="${x.photoAlt}"></div></figure>
 <h1 class="sum">${x.asum}</h1></div><div class="ab">${x.ap.map(t=>`<p>${t}</p>`).join("")}<p class="born">${x.born}</p></div></div></section>
 <section class="sec"><h2 class="sh">${x.tlh}</h2><div class="tl">${x.tl.map(r=>`<p><span>${r[0]}</span><b>${r[1]}</b><i>${r[2]}</i></p>`).join("")}</div></section>
-<section class="sec"><h2 class="sh">${x.exh}</h2><div class="dom">${x.ex.map(e=>`<p><b>${e[0]}</b>${e[1]}</p>`).join("")}</div></section>
-<section class="sec"><h2 class="sh">${x.sph}</h2><div class="spec">${x.sp.map(e=>`<div><b class="serif">${e[0]}</b><p>${e[1]}</p></div>`).join("")}</div></section>
-<section class="sec"><h2 class="lead">${x.aend}</h2><a class="lk" href="/contact/">${L.cta}</a></section>`}
+<section class="sec rc"><h2 class="sh">${x.sph}</h2><div class="spec">${x.sp.map(e=>`<div><b class="serif">${e[0]}</b><p>${e[1]}</p></div>`).join("")}</div><div class="kit">${x.kit.g.map(g=>`<div><h3>${g[0]}</h3><div class="chips">${g[1].map(t=>`<span>${t}</span>`).join("")}</div></div>`).join("")}<div><h3>${x.kit.aiT}</h3><ul class="ai">${x.kit.ai.map(t=>`<li>${t}</li>`).join("")}</ul></div></div></section>
+${praise()}
+<section class="sec"><h2 class="lead">${x.aend}</h2><p class="endl"><a class="lk" href="/contact/">${L.cta}</a><a class="lk" href="${CV[lang]}" target="_blank" rel="noopener">${L.cv}</a></p></section>`}
 function contact(L){
   const x=X[lang],E="contactlu@icloud.com",LI="linkedin.com/in/lu-moraes";
   return `<section class="hero"><div><h1>${x.ch1}</h1><p class="sub">${x.csub}</p></div></section>
-<section class="sec"><h2 class="sh">${lang==="pt"?"Onde me achar":"Where to find me"}</h2><div class="chan"><p><a href="mailto:${E}">${E}</a><button data-copy="${E}" aria-live="polite">${L.copy}</button></p><p><a href="https://${LI}/" target="_blank" rel="noopener">LinkedIn</a></p></div></section>
+<section class="sec"><h2 class="sh">${lang==="pt"?"Onde me achar":"Where to find me"}</h2><div class="chan"><p><a href="mailto:${E}">${E}</a><button data-copy="${E}" aria-live="polite">${L.copy}</button></p><p><a href="https://${LI}/" target="_blank" rel="noopener">LinkedIn</a></p><p><a href="${CV[lang]}" target="_blank" rel="noopener">${L.cv}</a></p></div></section>
 <section class="sec"><h2 class="lead">${x.hh}</h2><div class="hlp">${x.hp.map(p=>`<div class="hc"><b>${p[0]}</b><p>${p[1]}</p></div>`).join("")}</div><p class="hend"><a href="mailto:${E}">${x.hend}</a></p></section>`}
 const app=document.getElementById("app");
 const notFound=L=>{const a=CS(),c=a[Math.floor(Math.random()*a.length)];return `<section class="hero"><div><h1>${L.nf[0]}</h1><p class="sub">${L.nf[2]} <a class="nfc" href="/${c.id}/">${c.title}</a></p><p class="sub"><a class="lk" href="/work/">${L.nf[1]}</a></p></div></section>`};
@@ -864,7 +888,7 @@ function render(nav){
   const lost=!!route&&!byId(route)&&!["work","about","contact"].includes(route);
   const L=I[lang],x=X[lang],c=byId(route);
   document.documentElement.lang=lang==="pt"?"pt-BR":"en";
-  document.documentElement.classList.toggle("sp",!c&&!route);
+  document.documentElement.classList.toggle("sp",!c&&!route);document.documentElement.classList.toggle("ct",!c&&route==="contact");
   app.innerHTML=lost?notFound(L):c?view(L,c):route==="about"?about(L):route==="contact"?contact(L):route==="work"?home(L):splash(L);
   document.querySelectorAll("#nav a").forEach((a,i)=>{a.textContent=L.nav[i];a.setAttribute("aria-current",(i===0&&(c||route==="work"))||(i===1&&route==="about")||(i===2&&route==="contact")?"page":"false")});
   
@@ -901,7 +925,7 @@ function restore(e){
   else if(r==="work"){const w=document.getElementById("work");if(w)w.scrollIntoView()}
 }
 const langURL=()=>{try{const u=new URL(location.href);lang==="pt"?u.searchParams.set("lang","pt"):u.searchParams.delete("lang");history.replaceState(history.state,"",u.pathname+u.search+u.hash)}catch(_){}};
-document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem("lang",lang)}catch(_){}langURL();const y=scrollY;render();scrollTo({top:y,behavior:"instant"})});
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem("lang",lang)}catch(_){}langURL();const y=scrollY;render();scrollTo({top:y,behavior:"instant"});b.focus({preventScroll:true})});
 document.addEventListener("click",e=>{
   const cp=e.target.closest("[data-copy]");
   if(cp){const ok=()=>{cp.textContent=I[lang].copied;setTimeout(()=>cp.textContent=I[lang].copy,1400)};const bad=()=>{const r=document.createRange();r.selectNodeContents(cp.previousElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r);cp.textContent=I[lang].cf;setTimeout(()=>cp.textContent=I[lang].copy,2400)};if(navigator.clipboard)navigator.clipboard.writeText(cp.dataset.copy).then(ok,bad);else bad();return}
@@ -912,7 +936,7 @@ const lb=document.createElement("dialog");lb.className="lb";lb.innerHTML='<div c
 const touch=matchMedia("(pointer:coarse)").matches;let shotList=[],shotI=0;
 const hint=()=>{lb.querySelector(".lbh").textContent=touch?(lb.classList.contains("full")?I[lang].zout:I[lang].zin)+" ":""};
 const step=d=>{if(shotList.length<2)return;shotI=(shotI+d+shotList.length)%shotList.length;show(shotList[shotI])};
-const show=a=>{const i=a.querySelector("img"),im=lb.querySelector("img");im.src=i.src;im.alt=i.alt;const fc=a.closest("figure").querySelector("figcaption");lb.querySelector(".lbt").textContent=fc?fc.textContent:"";lb.classList.remove("full");hint();const many=shotList.length>1;lb.classList.toggle("many",many);lb.querySelector(".lbk").textContent=many?(shotI+1)+" / "+shotList.length+" · ":"";lb.querySelector(".lbw").scrollTo(0,0)};
+const show=a=>{const i=a.querySelector("img"),im=lb.querySelector("img");im.src=a.href||i.src;im.alt=i.alt;const fc=a.closest("figure").querySelector("figcaption");lb.querySelector(".lbt").textContent=fc?fc.textContent:"";lb.classList.remove("full");hint();const many=shotList.length>1;lb.classList.toggle("many",many);lb.querySelector(".lbk").textContent=many?(shotI+1)+" / "+shotList.length+" · ":"";lb.querySelector(".lbw").scrollTo(0,0)};
 lb.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft"||shotList.length<2)return;e.preventDefault();step(e.key==="ArrowRight"?1:-1)});
 let tx=null,ty=0;lb.addEventListener("touchstart",e=>{if(lb.classList.contains("full")||e.touches.length>1){tx=null;return}tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
 lb.addEventListener("touchend",e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1)},{passive:true});
