@@ -1,0 +1,290 @@
+<!doctype html>
+<!-- Página fora da lista do site: só abre por quem tem o link. Não é gerada pelo scripts/gerar-paginas.mjs, edite aqui mesmo.
+     O app em app/ é uma cópia do artefato "App Hotmart": mude lá e traga de novo, não edite a cópia. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F7F7F7">
+<meta property="og:title" content="Hotmart | Lu Paes">
+<meta property="og:description" content="O app navegável e o processo por trás dele.">
+<meta property="og:type" content="website">
+<title>Hotmart | Lu Paes</title>
+<meta name="description" content="Um conceito pra Home do app da Hotmart: o app navegável e o processo por trás dele.">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/icons/favicon-northstar.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Brygada+1918:ital,wght@0,400;1,400&display=swap">
+<style>
+/* Cores e fontes do index.html do portfólio */
+:root{--wall:#F7F7F7;--ink:#141414;--graphite:#6B6B6B;--line:#DCDCD8;
+  --grot:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;--serif:"Brygada 1918",Georgia,"Times New Roman",serif;
+  --pad:max(20px,env(safe-area-inset-left,0px))}
+*{box-sizing:border-box}
+html{background:var(--wall)}
+html:has(dialog[open]){overflow:hidden}
+body{margin:0;background:var(--wall);color:var(--ink);font:400 16px/1.55 var(--grot);-webkit-font-smoothing:antialiased}
+::selection{background:var(--ink);color:var(--wall)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+figure{margin:0}
+
+/* Página: só o app */
+.page{overflow:clip;min-height:100dvh;display:grid;grid-template-rows:auto 1fr}
+header{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:14px var(--pad)}
+.name{font:500 .95rem/1 var(--grot);letter-spacing:.42em;text-transform:uppercase;padding-block:15px}
+.tools{display:flex;align-items:center;gap:8px}
+.menu{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 0 0 12px;font-weight:500}
+.menu svg,.x svg{width:24px;height:24px;display:block}
+main{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:clamp(24px,5vw,80px);padding:8px var(--pad) 32px}
+.intro{max-width:300px}
+h1{font:400 clamp(1.5rem,2.3vw,2rem)/1.18 var(--grot);letter-spacing:-.02em}
+.intro p{margin-top:16px;color:var(--graphite)}
+/* o iframe tem 510 × 1000, o aparelho ocupa 424 × 876 dentro dele; a sobra é só sombra e vaza pra fora */
+.slot{grid-column:2;height:clamp(600px,calc(100dvh - 116px),876px);aspect-ratio:424/876;position:relative}
+.slot::before{content:"";position:absolute;inset:.9% 1.2%;border-radius:calc(66px*var(--s,1));border:calc(12px*var(--s,1)) solid #141414;background:#E73B00;transition:opacity .3s}
+.slot.ok::before{opacity:0}
+.slot iframe{opacity:0;transition:opacity .3s;width:510px;height:1000px;border:0;display:block;transform-origin:0 0;transform:scale(var(--s,1));position:absolute;left:calc(-43px*var(--s,1));top:calc(-62px*var(--s,1))}
+
+.slot.ok iframe{opacity:1}
+
+@media (hover:hover){
+  .name:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.45em}
+  .menu:hover span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+  .back:hover{background:#333}
+  .x:hover{background:#F0F0EE;border-radius:8px}
+  .pics a:hover img{border-color:var(--ink)}
+}
+
+.narrow{display:none}
+.modo button{padding:6px 0;color:var(--ink);text-align:left;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}
+
+/* Modal: linha do tempo */
+dialog{border:0;padding:0;margin:auto;width:min(920px,calc(100vw - 48px));max-width:none;height:min(920px,calc(100dvh - 48px));max-height:none;background:#fff;color:var(--ink);border-radius:12px;overflow:hidden}
+dialog::backdrop{background:rgba(20,20,20,.55)}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr);animation:up .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 14px 14px clamp(20px,4vw,40px);border-bottom:1px solid var(--line)}
+.top h2{font:500 1.125rem/1.3 var(--grot);letter-spacing:-.01em}
+.x{width:44px;height:44px;display:grid;place-items:center;padding:0}
+.body{overflow-y:auto;overscroll-behavior:contain;padding:clamp(24px,4vw,40px) clamp(20px,4vw,40px) 40px}
+.body:focus{outline:none}
+.tl{list-style:none;margin:0;padding:0}
+.stg{display:grid;grid-template-columns:124px minmax(0,1fr)}
+.stg>.phase{position:sticky;top:0;align-self:start;font-weight:500}
+.evs{list-style:none;margin:0;padding:0;border-left:1px solid #BDBDB8}
+.evs>li{position:relative;padding:0 0 72px clamp(20px,3.4vw,36px)}
+.evs>li::before{content:"";position:absolute;left:-5px;top:.65em;width:9px;height:9px;border-radius:50%;background:var(--ink)}
+.stg:last-child .evs>li:last-child{padding-bottom:0}
+.lead{max-width:34ch;margin:0 0 56px;font:400 clamp(1.375rem,2.6vw,1.75rem)/1.35 var(--grot);letter-spacing:-.02em;text-wrap:pretty}
+.evs h3{font:500 1.5rem/1.25 var(--grot);letter-spacing:-.02em;margin-bottom:12px;text-wrap:balance}
+.evs p{max-width:60ch;color:#4A4A4A}
+.evs p>b{font-weight:600;color:var(--ink)}
+.evs p+p{margin-top:12px}
+.evs .dc{color:var(--ink)}
+.evs p.dc{margin-top:24px}
+.evs :is(.pics,.quotes,.ask,.pts,table)+p:not(.dc,.note){margin-top:28px}
+.dc b{font-weight:600}
+.pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 16px;margin-top:22px}
+.pics img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.pics.boards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px;margin-top:18px}
+blockquote{margin:0;font:400 1.1875rem/1.4 var(--serif);text-wrap:pretty}
+.evs ul{list-style:none;margin:16px 0 0;padding:0}
+.pts li{max-width:60ch;color:#4A4A4A}
+.pts li+li{margin-top:10px}
+.pts b{font-weight:600;color:var(--ink)}
+.pics a{display:block;cursor:zoom-in}
+figcaption{margin-top:8px;font-size:.875rem;line-height:1.45;color:var(--graphite)}
+table{width:100%;border-collapse:collapse;margin-top:20px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:baseline;border-top:1px solid var(--line);padding:12px 12px 12px 0;font-weight:400}
+thead th{border:0;color:var(--graphite);font-size:.875rem;padding-block:0 8px}
+td{font-size:1.25rem;width:25%;color:var(--graphite)}
+td:last-child{color:var(--ink);font-weight:500}
+.ask li{font:400 1.375rem/1.35 var(--serif);padding:12px 0;border-top:1px solid var(--line)}
+.ask li:last-child{border-bottom:1px solid var(--line)}
+figcaption b{font-weight:600;color:var(--ink)}
+.sk svg{display:block;width:100%;height:auto;border:1px solid var(--line);fill:none;stroke:#A6A6A0;stroke-width:1.5}
+.sk text{font:400 13px var(--grot);fill:#4A4A4A;stroke:none}
+.sk .n{font-size:22px;font-weight:600;fill:var(--ink)}.sk .n.s{font-size:13px}
+.sk .hi{stroke:#E73B00;stroke-width:2}.sk .f{fill:#A6A6A0;stroke:none}
+.pics img[src*="tela-"],.side img{border-radius:15%/6.9%}
+.side{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:40px;align-items:start}
+.side a{display:block;cursor:zoom-in}.side img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.back{margin-top:24px;min-height:48px;padding:0 22px;border-radius:8px;background:var(--ink);color:#fff;font-weight:500}
+.evs .back+.note{margin-top:28px}
+.evs .note{margin-top:8px;font-size:.875rem;line-height:1.5;color:var(--graphite)}
+
+@media (min-width:901px){:root{--pad:max(36px,env(safe-area-inset-left,0px))}}
+@media (max-width:900px){
+  main{grid-template-columns:minmax(0,1fr);justify-items:center;align-content:start;row-gap:32px}
+  .slot{grid-column:1;grid-row:1;height:auto;width:min(100%,424px)}
+  .intro{max-width:390px;width:100%}
+  .wide{display:none}.narrow{display:inline}
+}
+@media (max-width:640px){
+  .name{letter-spacing:.24em}
+  .tools{gap:0}
+  dialog{width:100vw;height:100dvh;margin:0;border-radius:0}
+  .stg{grid-template-columns:minmax(0,1fr)}
+  .body{padding-top:0}
+  .stg>.phase{background:#fff;z-index:1;padding:18px 0 10px;width:100%}
+  .evs{margin-left:5px}
+  .pics.now{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
+  .pics.now figure{flex:0 0 70%;scroll-snap-align:start}
+  .pics.boards,.quotes{grid-template-columns:minmax(0,1fr)}
+  .lead{margin:24px 0 32px}
+  .side{grid-template-columns:minmax(0,1fr);gap:24px}.side>figure{max-width:220px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <a class="name" data-to="/" href="/">Lu Paes</a>
+    <div class="tools">
+      <button type="button" class="menu" id="open" aria-haspopup="dialog"><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3 6.5h18M3 12h18M3 17.5h18"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <div class="intro"><h1>Nessa proposta, a Home deixa claro pro user o que mudou desde a última vez que ele abriu o app</h1><p class="como">Toque no protótipo conceito <span class="wide">ao lado</span><span class="narrow">acima</span> para usar o app como a persona do Higor, um mágico que vende cursos e também estuda com apoio da Hotmart.</p><p class="modo" hidden>Agora o protótipo está no perfil de quem só estuda. <button type="button" data-perfil="vende">Voltar pro Higor, que vende e estuda</button></p></div>
+    <div class="slot"><iframe src="/hotmart/app/index.html" title="Protótipo navegável do app da Hotmart"></iframe></div>
+  </main>
+</div>
+<dialog id="proc" aria-labelledby="proc-h">
+  <div class="top"><h2 id="proc-h"></h2><button type="button" class="x" id="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg></button></div>
+  <div class="body" tabindex="0" role="region" aria-labelledby="proc-h" autofocus></div>
+</dialog>
+<script>
+
+// Cada evento: h título, p texto, d decisão, now/boards imagens, taps tabela
+const Q=[["Quase nunca consigo saber onde parei…","Marividig, App Store, ago. 2024"],["…é péssimo ter q olhar todos os cursos p achar 1.","Raquel F., Google Play, nov. 2026"],["O que deveria proporcionar praticidade, autonomia e mobilidade ao produtor nos torna cada vez mais dependentes do computador.","Sandra Maurami, Google Play, dez. 2026"],["…não fica claro o propósito do aplicativo…","Luciana Souza, Google Play, dez. 2026"]];
+const t={
+  open:"Processo",close:"Fechar",title:"Processo e decisões",dec:"A minha decisão:",
+  lead:"Tem gente que vende curso na Hotmart e também estuda por lá, mas hoje o app atende apenas um lado de cada vez. Aqui eu conto como cheguei em uma Home que atende os dois.",
+  back:"Voltar pro app",
+  stages:[
+  ["Descobrir",[
+    {h:"O app de hoje",b:[
+      "Abri o app pra continuar um curso. O maior bloco da Home era um anúncio do Marketplace, que fala com quem ainda vai comprar. Embaixo vinham os logos das escolas, sem dizer o que tinha de novo em cada uma. Dos três cursos que apareciam na tela, dois estavam sem capa, só com um ícone de planeta.",
+      "O “Continue de onde parou” existe e tem até barra de progresso. Fica na aba Produtos, então são dois toques da Home até a aula. O app sabe onde a pessoa parou e deixa pra contar na segunda tela.",
+      "As vendas ficam em outro perfil, com outra Home. Pra conferir se vendeu no meio dos estudos, a pessoa toca em “Trocar perfil”, olha e depois troca de novo pra voltar.",
+      {pics:[["hoje-comprador","Home atual de quem estuda, com anúncio no topo e fileiras de logos","A Home de quem estuda, com o anúncio no topo"],["hoje-produtos","Aba Produtos atual, com a seção Continue de onde parou","A aba Produtos, onde está a aula pela metade"],["hoje-creator","Home atual de quem vende, com faturamento dos últimos 7 dias, quantidade de vendas e saldo disponível","A Home de quem vende, em uma conta ainda sem vendas"]]}]},
+    {h:"O que dizem as avaliações",b:[
+      "Eu não tinha acesso a usuários. Li algumas centenas de avaliações do Google Play, escritas entre outubro e dezembro de 2026. Juntei mais algumas da App Store. Separei por quem escrevia.",
+      "Quem estuda reclamava de não achar a aula:",
+      {quotes:Q.slice(0,2)},
+      "Quem vende reclamava de depender do computador. A Sandra, que é produtora, contou que respondia os alunos pelo app até uma atualização tirar a lista de comentários. Agora ela procura a pergunta aula por aula. Pela Central de Ajuda da Hotmart, moderar comentários só dá pela web.",
+      {quotes:Q.slice(2)},
+      "Também apareceram queixas do código pedido no login e pedidos pra assistir na TV. Deixei os dois de fora porque a Home não resolve isso. O download de aulas o app já tem. Mantive no protótipo, onde dá pra baixar uma aula ou o módulo inteiro. Do resto das queixas, quase tudo era organização: a aula e as vendas já existiam no app, longe da primeira tela."]},
+    {h:"Como outros apps juntam dois públicos",b:[
+      "Comparei com Kiwify e Kajabi porque o negócio é parecido com o da Hotmart: a pessoa vende o próprio curso e acompanha as vendas pelo celular. Udemy e Coursera ajudariam menos. Elas funcionam como catálogo, pra quem procura um curso pra fazer, e a minha dúvida estava em como mostrar vendas e aulas pra mesma pessoa.",
+      "A Kajabi tem um app pra quem vende e outro pra quem estuda. A Kiwify junta os dois em um app só. Nas imagens da loja, as vendas e as aulas aparecem em telas separadas e nenhuma mostra como passar de uma pra outra. Nenhum dos dois resolvia a Home que eu queria.",
+      "O exemplo que mais me ajudou foi o Substack, que também tem dois públicos. Quem publica um texto vê um banner com as estatísticas no topo da Home por dois dias. Depois ele some. Quem só lê nunca vê esse banner.",
+      "Com isso, descartei a saída mais óbvia, que era pôr uma chave “Vendas / Estudos” no topo. Ela ajudaria quem vende e seria mais um botão sem uso pra quem só estuda. Eu suponho que essa seja a maioria, mas a Hotmart não publica esse número."]}
+  ]],
+  ["Definir",[
+    {h:"Pra quem eu desenhei",b:[
+      "Escolhi a pessoa que vende e também estuda, porque a Home de hoje falha com ela dos dois lados. Quem só estuda tem metade do problema.",
+      "Como não entrevistei ninguém, montei a persona com o que as avaliações contavam. Dali vieram as frustrações: não saber onde parou, trocar de perfil pra ver as vendas, depender do computador pra responder aluno. A rotina e as pausas de 30 segundos são suposição minha.",
+      "A primeira versão era uma confeiteira que vendia um curso de bolos. Os problemas dela faziam sentido, só que esse é o exemplo mais batido de quem vende curso online. Troquei por um mágico. As frustrações continuaram as mesmas e a cena ficou mais fácil de imaginar, porque ele tem hora pra entrar no palco.",
+      "Ele virou o Higor. Vende um curso de mágica e estuda neuromarketing pra entender como funciona a atenção, que é o que ele explora no show. Estuda de manhã. No resto do dia, abre o app várias vezes por uns 30 segundos, no carro ou no camarim, pra ver se vendeu. Se não acha alguma coisa em duas tentativas, desiste.",
+      "Esses 30 segundos viraram o recorte do projeto. Relatório completo de vendas pode continuar no computador. A Home precisa dar conta de três perguntas:",
+      {ask:["Vendi alguma coisa?","Algum aluno está me esperando?","Onde eu parei na aula?"]}]}
+  ]],
+  ["Desenvolver",[
+    {h:"Como eu decidi",b:[
+      "Trabalhei no formato do Design Sprint, que junta pesquisa, esboço, decisão e protótipo em uma semana. Na hora de esboçar, usei um exercício do próprio sprint, o Crazy 8s, em que você rascunha oito ideias em oito minutos. Das oito, levei três adiante.",
+      "No sprint, o time vota e uma pessoa dá a palavra final. Como eu não tinha time, troquei a votação por uma matriz de decisão: fiz uma tabela com as ideias de um lado, os critérios do outro e uma nota em cada cruzamento. Ela me obrigou a explicar por que uma ideia ganhava da outra, sem ficar só no meu gosto.",
+      "Dei notas de 1 a 5 em quatro critérios, então o máximo era 20. Três desses critérios vieram do meu briefing, que eram personalidade, cuidado nos detalhes e refinamento. O quarto, clareza, fui eu que acrescentei, pensando em evitar que uma ideia bonita ganhasse mesmo não sendo funcional."]},
+    {h:"As três ideias que comparei",b:[
+      "Os wireframes abaixo mostram a mesma situação em três ideias diferentes pra Home. A situação-exemplo é um momento de uso em que o Higor fez uma venda e, ao mesmo tempo, tem uma aula pra completar.",
+      {sk:[["mudou","Home estilo resumo, 19 pontos.","As vendas de hoje em cima e a aula logo embaixo, na mesma tela."],["previas","Home estilo prévia, 14 pontos.","Estudar em uma tela e vender na outra. A pessoa desliza pra trocar."],["feed","Home estilo feed, 12 pontos.","Vendas, perguntas e aulas em uma lista só, com o mais recente em cima."]]},
+      "<b>Na Home estilo resumo,</b> o total de vendas fica no topo e a aula vem logo embaixo. Foi a ideia que mais me convenceu, porque o Higor abre o app e já vê as duas coisas, sem precisar deslizar a tela nem trocar de perfil. O que me deu mais trabalho foi o bloco de vendas. Procurei um parecido em outros apps pra usar de referência e, como não encontrei, desenhei do zero.",
+      "<b>Na Home estilo prévia,</b> estudar e vender ficam em duas telas, uma ao lado da outra. Cada tela fica mais limpa, mas a pessoa precisa descobrir que dá pra deslizar pra chegar na de vendas. Pensando na persona do Higor, ele facilmente poderia desistir em uma segunda tentativa e, como resultado, ficaria meses sem saber que as vendas estavam na tela ao lado, mesmo usando o app todos os dias.",
+      "<b>Na Home estilo feed,</b> tudo entra em uma lista só, parecida com a de uma rede social. Em um dia com poucas vendas, funciona bem. O problema aparece quando o Higor vende bastante, porque cada venda nova entra no topo e empurra a aula pra baixo. No wireframe, ela já está na última linha. Com mais uma ou duas vendas, ele teria que rolar a tela pra encontrar a aula, que é a mesma dificuldade que ele tem no app de hoje."],
+      d:"segui com a primeira ideia, a Home estilo resumo, que mostra o que mudou desde a última vez que a pessoa abriu o app. Pro Higor, isso pode ser uma venda nova ou um aluno esperando resposta. Pra quem só estuda, é a aula que ficou pela metade. Os elementos e componentes que continuaram iguais em ambas as situações aparecem mais pra baixo na tela do protótipo."},
+    {h:"Quatro direções visuais",b:[
+      "Com a estrutura escolhida, escrevi quatro direções e gerei os painéis com IA. Todos mostram a mesma tela com os mesmos textos, pra eu comparar só o visual. Usei a mesma matriz pra dar as notas.",
+      {boards:[["direcao-primeira-pagina","Painel com tela de celular, número grande em serifa e linhas finas de jornal","<b>Primeira página, 18 pontos.</b> O total do dia aparece em letra de manchete, com linhas finas de jornal entre os blocos."],["direcao-palco","Painel escuro com cartão de aula verde-azulado","<b>Palco, 17 pontos.</b> Fundo escuro. A cor do cartão da aula vem da capa do curso."],["direcao-carteira","Painel claro com cara de app de banco","<b>Carteira, 14 pontos.</b> Foi a mais clara de ler. Também foi a que mais parecia um app de banco qualquer."],["direcao-hora-do-dia","Painel com uma tela de manhã e outra de noite","<b>Hora do dia, 14 pontos.</b> A Home muda de luz e de ordem à noite, pra hora de estudar. Só que o Higor estuda de manhã."]]},
+      "A disputa ficou entre as duas primeiras, com um ponto de diferença. Fui de Primeira página porque o valor do dia é o que o Higor procura antes de tudo e ali ele é a maior coisa da tela. Nos painéis da Palco, as fotos de guitarra e de bastidor falavam mais de música do que de curso."],
+      d:"usar a Primeira página e pegar da Palco a cor do cartão da aula. No protótipo, o topo também ganhou o laranja da Hotmart."},
+    {h:"O que mudei depois de usar o protótipo",b:[
+      "Essa foi a parte de maior refinamento. Montei o protótipo navegável no Claude Design e passei dias usando o app como se fosse o Higor, anotando o que me incomodava e ajustando detalhe por detalhe. Cada volta respondia uma pergunta e trazia outra: e se eu não vender nada hoje? E se eu quiser ver outras datas? Quem não é mágico vê o quê?",
+      "Foi assim que o projeto cresceu pra além da Home. Pra responder um aluno direto do app, por exemplo, precisei desenhar a lista de perguntas e a tela de resposta. Na primeira versão dela, um toque já enviava a mensagem e não dava pra voltar atrás, o que é um risco pra quem responde com pressa antes de entrar no palco. Agora o Higor escreve, toca em Enviar e ainda pode desfazer.",
+      "Usar o app também me fez rever a organização. Os cursos que ele vende apareciam junto com os que ele comprou, em duas listas quase iguais, e eu mesma me confundia. O histórico de vendas ganhou uma aba própria e a aba Produtos ficou com as áreas de membros e os cursos que ele faz.",
+      "Com essa base pronta, aproveitei pra experimentar funcionalidades que conversam com a rotina dele. Entraram o saque do saldo, o agente de vendas com IA, os links de divulgação, o tutor que tira dúvidas da aula e o download pra estudar sem internet. Todas estão no protótipo pra você explorar."]}
+  ]],
+  ["Entregar",[
+    {h:"Como ficou a Home do Higor",b:[
+      "O total de vendas e a aula aparecem assim que o app abre. As perguntas dos alunos ficam logo abaixo, em “Gerencie seu negócio”.",
+      {pics:[["tela-home","Nova Home, com o total vendido hoje no topo e o cartão da aula logo abaixo","<b>Vendi alguma coisa?</b> O total do dia é a maior coisa da tela. Ao lado ficam a quantidade de vendas e a hora da última. O ícone de olho esconde o valor se tiver alguém por perto."],["tela-alunos","Lista de perguntas de alunos, com o nome do curso e da aula em cada uma","<b>Algum aluno está me esperando?</b> A Home mostra quantas perguntas estão sem resposta. A lista junta as de todos os cursos e diz de qual aula veio cada uma."],["tela-aula","Aula aberta no ponto em que o Higor parou","<b>Onde eu parei na aula?</b> O cartão mostra a aula e quantos minutos faltam. Um toque abre no ponto em que ele parou."]]}]},
+    {h:"Quantos toques cada tarefa pede",b:[
+      "Comparei o caminho da Home até a tela onde a tarefa acontece. Responder um aluno é o caso mais trabalhoso do app de hoje. A pessoa entra na área de membros, acha o curso, acha a aula e só então chega nos comentários. Se a pergunta estiver em outra aula, começa de novo.",
+      {taps:1}]},
+    {h:"A Home de quem só estuda",side:["tela-estuda","Home de quem só estuda, com a meta de estudo da semana no topo e o cartão da aula logo abaixo",""],b:[
+      "Quem nunca vendeu não vê nada de vendas, nem a aba no menu. O topo mostra a meta de estudo da semana e os dias que a pessoa já cumpriu. O cartão da aula é o mesmo do Higor.",
+      "Foi isso que eu trouxe do Substack. O app reconhece quem vende e abre espaço só nesse caso. O botão “Trocar perfil” saiu da Home.",
+      "Se quiser, dá pra usar o protótipo desse jeito também.",
+      {study:1}]},
+    {h:"Pra fechar, veja uma venda cair",b:[
+      "Comecei com um app em que a pessoa precisa trocar de perfil pra ir das aulas até as vendas. Terminei com uma Home em que o Higor vê as vendas sem tocar em nada, continua a aula com um toque e responde um aluno com dois. Quem só estuda usa o mesmo app e não esbarra em nada de vendas.",
+      "O que eu mais gostei de trabalhar aqui é a ideia por trás da tela: a Home funciona melhor quando conta o que aconteceu enquanto a pessoa estava fora. Foi ela que me ajudou a decidir o que entrava no topo e o que podia esperar.",
+      "O melhor jeito de ver isso é usando. Agora que você leu até aqui, sugiro que volte pro app e faça o tour até o fim. Poucos segundos depois entra uma venda e o total do dia aumenta em tempo real, como aconteceria com o Higor no camarim.",
+      {back:1},
+      {note:"Fiz este conceito sem dados da Hotmart. O Higor e os valores do app são inventados."}]}
+  ]]],
+  th:["Tarefa","Hoje","Protótipo"],tb:[["Ver as vendas enquanto estuda","1 ou mais","0"],["Responder um aluno","6 ou mais","2"],["Continuar um curso","2","1"]]
+};
+
+const $=s=>document.querySelector(s);
+const dlg=$("#proc"),slot=$(".slot");
+
+const frame=slot.firstElementChild,ready=()=>slot.classList.add("ok");
+new ResizeObserver(()=>slot.style.setProperty("--s",slot.clientWidth/424)).observe(slot);
+frame.addEventListener("load",ready);if(frame.contentDocument?.readyState==="complete"&&frame.contentDocument.URL!=="about:blank")ready();
+
+const dim={"direcao-carteira":[1600,900],"direcao-hora-do-dia":[1600,900],"direcao-palco":[1600,900],"direcao-primeira-pagina":[1600,900],"hoje-comprador":[500,728],"hoje-creator":[500,728],"hoje-produtos":[500,728],"tela-home":[640,1385],"tela-alunos":[640,1385],"tela-aula":[640,1385],"tela-estuda":[640,1385]};
+const fig=f=>`<figure><a href="/hotmart/img/${f[0]}.jpg" target="_blank" rel="noopener"><img src="/hotmart/img/${f[0]}.jpg" alt="${f[1]}" width="${dim[f[0]][0]}" height="${dim[f[0]][1]}" loading="lazy"></a>${f[2]?`<figcaption>${f[2]}</figcaption>`:""}</figure>`;
+const to=p=>p+"?lang=pt"; // o resto do site abre em português
+$(".name").href=to("/");
+$("#open span").textContent=t.open;$("#close").setAttribute("aria-label",t.close);$("#proc-h").textContent=t.title;
+const sketch={ // os três esboços, redesenhados em traço
+  mudou:'<rect x="16" y="20" width="148" height="66" rx="8" class="hi"/><text x="28" y="42">Hoje</text><text x="28" y="70" class="n">R$ 480</text><rect x="16" y="98" width="148" height="92" rx="8"/><path d="M84 124l18 11-18 11z" class="f"/><text x="28" y="174">Continuar aula 4</text><rect x="16" y="206" width="42" height="42" rx="6"/><rect x="69" y="206" width="42" height="42" rx="6"/><rect x="122" y="206" width="42" height="42" rx="6"/>',
+  previas:'<text x="18" y="34" class="n s">Estudar</text><text x="98" y="34">Negócio</text><path d="M18 44h50" class="hi"/><rect x="16" y="60" width="116" height="104" rx="8"/><path d="M66 92l18 11-18 11z" class="f"/><text x="28" y="150">Aula 4</text><path d="M180 60h-30a8 8 0 0 0-8 8v88a8 8 0 0 0 8 8h30"/><text x="150" y="116">R$</text><path d="M58 206h64m-10-9 10 9-10 9" class="hi"/><rect x="16" y="232" width="42" height="16" rx="6"/><rect x="69" y="232" width="42" height="16" rx="6"/>',
+  feed:[["Venda","R$ 197"],["Venda","R$ 197"],["Pergunta","da Ana"],["Venda","R$ 197"],["Aula 4",""]].map((r,i)=>`<circle cx="25" cy="${36+i*48}" r="5" class="${i<4?"f":"hi"}"/><text x="42" y="${41+i*48}" class="${i<4?"":"n s"}">${r[0]} ${r[1]}</text><path d="M16 ${60+i*48}h148"/>`).join("")};
+const quote=q=>`<figure><blockquote>“${q[0]}”</blockquote><figcaption>${q[1]}</figcaption></figure>`;
+const kind={
+  pics:x=>`<div class="pics now">${x.map(fig).join("")}</div>`,
+  boards:x=>`<div class="pics boards">${x.map(fig).join("")}</div>`,
+  quotes:x=>`<div class="quotes">${x.map(quote).join("")}</div>`,
+  ask:x=>`<ul class="ask">${x.map(y=>`<li>${y}</li>`).join("")}</ul>`,
+  sk:x=>`<div class="pics now sk">${x.map(s=>`<figure><svg viewBox="0 0 180 264" aria-hidden="true">${sketch[s[0]]}</svg><figcaption><b>${s[1]}</b> ${s[2]}</figcaption></figure>`).join("")}</div>`,
+  list:x=>`<ul class="pts">${x.map(y=>`<li><b>${y[0]}</b> ${y[1]}</li>`).join("")}</ul>`,
+  taps:()=>`<table><thead><tr>${t.th.map(x=>`<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${t.tb.map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table>`,
+  study:()=>`<button type="button" class="back" data-perfil="estuda">Usar como quem só estuda</button>`,
+  back:()=>`<button type="button" class="back" data-perfil="vende">${t.back}</button>`,
+  note:x=>`<p class="note">${x}</p>`
+};
+const block=x=>{if(typeof x==="string")return `<p>${x}</p>`;const k=Object.keys(x)[0];return kind[k](x[k])};
+const ev=e=>{const c=`<h3>${e.h}</h3>${e.b.map(block).join("")}${e.d?`<p class="dc"><b>${t.dec}</b> ${e.d}</p>`:""}`;
+  return e.side?`<li class="side"><div>${c}</div>${fig(e.side)}</li>`:`<li>${c}</li>`};
+$(".body").innerHTML=`<p class="lead">${t.lead}</p><ol class="tl">${t.stages.map(([d,es])=>`<li class="stg"><div class="phase">${d}</div><ol class="evs">${es.map(ev).join("")}</ol></li>`).join("")}</ol>`;
+$("#open").onclick=()=>dlg.showModal();
+$("#close").onclick=()=>dlg.close();
+// troca o perfil do protótipo: quem vende e estuda (padrão) ou quem só estuda
+let perfil="vende";
+const usar=x=>{if(x!==perfil){perfil=x;slot.classList.remove("ok");frame.contentWindow.location.replace("/hotmart/app/index.html"+(x==="estuda"?"?perfil=estuda":""))}
+  $(".modo").hidden=x!=="estuda";$(".como").hidden=x==="estuda";dlg.close()};
+document.querySelectorAll("[data-perfil]").forEach(b=>b.onclick=()=>usar(b.dataset.perfil));
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+</script>
+<script data-goatcounter="https://lupaes.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
