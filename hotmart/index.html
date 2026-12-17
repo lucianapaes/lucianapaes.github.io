@@ -10,13 +10,19 @@
 <meta property="og:title" content="App Hotmart">
 <meta property="og:description" content="O app navegável e o processo por trás dele.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://lucianapaes.github.io/hotmart/">
+<meta property="og:image" content="https://lucianapaes.github.io/hotmart/img/og-hotmart.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mão segurando um laptop com o símbolo da Hotmart, sobre fundo preto com luz laranja">
+<meta name="twitter:card" content="summary_large_image">
 <title>App Hotmart</title>
 <meta name="description" content="Um conceito pra Home do app da Hotmart: o app navegável e o processo por trás dele.">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/icons/favicon-northstar.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Brygada+1918:ital,wght@0,400;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Brygada+1918:ital,wght@0,400;1,400&family=Fraunces:opsz,wght,SOFT,WONK@9..144,700,50,0&family=Plus+Jakarta+Sans:wght@400;800&display=swap">
 <style>
 /* Cores e fontes do index.html do portfólio */
 :root{--wall:#F7F7F7;--ink:#141414;--graphite:#6B6B6B;--line:#DCDCD8;
@@ -88,7 +94,7 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr);animation:up .28
 .evs p+p{margin-top:12px}
 .evs .dc{color:var(--ink)}
 .evs p.dc{margin-top:24px}
-.evs :is(.pics,.quotes,.ask,.pts,table)+p:not(.dc,.note){margin-top:28px}
+.evs :is(.pics,.quotes,.ask,.pts,.sys,table)+p:not(.dc,.note){margin-top:28px}
 .dc b{font-weight:600}
 .pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 16px;margin-top:22px}
 .pics img{display:block;width:100%;height:auto;border:1px solid var(--line)}
@@ -114,6 +120,21 @@ figcaption b{font-weight:600;color:var(--ink)}
 .sk .n{font-size:22px;font-weight:600;fill:var(--ink)}.sk .n.s{font-size:13px}
 .sk .hi{stroke:#E73B00;stroke-width:2}.sk .f{fill:#A6A6A0;stroke:none}
 .pics img[src*="tela-"],.side img{border-radius:15%/6.9%}
+/* Sistema visual: refeito a partir do quadro "Sistema visual Hotmart" do artefato */
+.sys{margin-top:22px;display:grid;gap:32px;color:#141414}
+.sys h4{margin:0 0 12px;font:600 1rem/1.4 var(--grot)}
+.sys small{display:block;margin-top:8px;font:400 .875rem/1.45 var(--grot);color:var(--graphite)}
+.sys small b{font-weight:600;color:var(--ink)}
+.sys .cores{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 12px}
+.sys .cor{height:88px;border-radius:8px;background:var(--c)}.sys .cor.br{box-shadow:inset 0 0 0 1px #D4D4D2}
+.sys .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px;align-items:start}
+.sys .fr{font:700 2.5rem/1.05 Fraunces,Georgia,serif;font-variation-settings:"SOFT" 50,"WONK" 0;letter-spacing:-.02em}
+.sys .pj{font:400 1rem/1.5 "Plus Jakarta Sans",sans-serif}.sys .pj b{display:block;font-weight:800;font-size:1.25rem;line-height:1.3}
+.sys .hoje{padding:16px 18px;border-radius:8px;background:#E73B00;color:#fff;font:400 1.1875rem/1.3 "Plus Jakarta Sans",sans-serif}
+.sys .hoje span{display:flex;gap:4px;margin-top:4px;font:700 3.25rem/1 Fraunces,Georgia,serif;font-variation-settings:"SOFT" 50,"WONK" 0;letter-spacing:-.02em}.sys .hoje i{font-size:1.5rem;font-style:normal;line-height:1.3}
+.sys .bt{display:grid;place-items:center;height:54px;border-radius:8px;background:#E73B00;color:#fff;font:800 1.1875rem/1 "Plus Jakarta Sans",sans-serif}
+.sys .chama{position:relative;height:150px;border-radius:8px;background:#E73B00;overflow:hidden}
+.sys .chama img{position:absolute;right:-60px;top:-140px;width:360px;height:490px}.sys .chama img+img{right:auto;left:-110px;top:40px;width:240px;height:326px}
 .side{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:40px;align-items:start}
 .side a{display:block;cursor:zoom-in}.side img{display:block;width:100%;height:auto;border:1px solid var(--line)}
 .back{margin-top:24px;min-height:48px;padding:0 22px;border-radius:8px;background:var(--ink);color:#fff;font-weight:500}
@@ -137,7 +158,8 @@ figcaption b{font-weight:600;color:var(--ink)}
   .evs{margin-left:5px}
   .pics.now{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
   .pics.now figure{flex:0 0 70%;scroll-snap-align:start}
-  .pics.boards,.quotes{grid-template-columns:minmax(0,1fr)}
+  .pics.boards,.quotes,.sys .duo{grid-template-columns:minmax(0,1fr)}
+  .sys .cores{grid-template-columns:repeat(2,minmax(0,1fr))}
   .lead{margin:24px 0 32px}
   .side{grid-template-columns:minmax(0,1fr);gap:24px}.side>figure{max-width:220px}
 }
@@ -191,10 +213,10 @@ const t={
   ]],
   ["Definir",[
     {h:"Pra quem eu desenhei",b:[
-      "Escolhi a pessoa que vende e também estuda, porque a Home de hoje falha com ela dos dois lados. Quem só estuda tem metade do problema.",
-      "Como não entrevistei ninguém, montei a persona com o que as avaliações contavam. Dali vieram as frustrações: não saber onde parou, trocar de perfil pra ver as vendas, depender do computador pra responder aluno. A rotina e as pausas de 30 segundos são suposição minha.",
-      "A primeira versão era uma confeiteira que vendia um curso de bolos. Os problemas dela faziam sentido, só que esse é o exemplo mais batido de quem vende curso online. Troquei por um mágico. As frustrações continuaram as mesmas e a cena ficou mais fácil de imaginar, porque ele tem hora pra entrar no palco.",
-      "Ele virou o Higor. Vende um curso de mágica e estuda neuromarketing pra entender como funciona a atenção, que é o que ele explora no show. Estuda de manhã. No resto do dia, abre o app várias vezes por uns 30 segundos, no carro ou no camarim, pra ver se vendeu. Se não acha alguma coisa em duas tentativas, desiste.",
+      "Escolhi desenhar pra quem vende e também estuda, porque é a pessoa que mais sente o problema: a Home de hoje falha com ela dos dois lados. Se a nova Home funcionasse pra ela, ficaria mais fácil adaptar pra quem só estuda, que tem metade do problema.",
+      "Como não entrevistei ninguém, parti das avaliações das lojas. Juntei as reclamações que mais tinham a ver com a Home, como não saber onde parou a aula, trocar de perfil pra ver as vendas e depender do computador pra responder aluno, e pensei em quem viveria tudo isso no mesmo dia. A rotina dessa pessoa é suposição minha.",
+      "Escolhi um mágico porque queria fugir dos exemplos mais comuns de quem vende curso online. A cena também ficou fácil de imaginar: alguém que confere o celular no camarim e tem hora pra entrar no palco.",
+      "Foi assim que surgiu o Higor. Ele vende um curso de mágica e estuda neuromarketing pra entender como funciona a atenção, que é o que ele explora no show. Estuda de manhã e, no resto do dia, abre o app várias vezes por uns 30 segundos pra ver se vendeu. Se não acha alguma coisa em duas tentativas, desiste.",
       "Esses 30 segundos viraram o recorte do projeto. Relatório completo de vendas pode continuar no computador. A Home precisa dar conta de três perguntas:",
       {ask:["Vendi alguma coisa?","Algum aluno está me esperando?","Onde eu parei na aula?"]}]}
   ]],
@@ -210,11 +232,16 @@ const t={
       "<b>Na Home estilo prévia,</b> estudar e vender ficam em duas telas, uma ao lado da outra. Cada tela fica mais limpa, mas a pessoa precisa descobrir que dá pra deslizar pra chegar na de vendas. Pensando na persona do Higor, ele facilmente poderia desistir em uma segunda tentativa e, como resultado, ficaria meses sem saber que as vendas estavam na tela ao lado, mesmo usando o app todos os dias.",
       "<b>Na Home estilo feed,</b> tudo entra em uma lista só, parecida com a de uma rede social. Em um dia com poucas vendas, funciona bem. O problema aparece quando o Higor vende bastante, porque cada venda nova entra no topo e empurra a aula pra baixo. No wireframe, ela já está na última linha. Com mais uma ou duas vendas, ele teria que rolar a tela pra encontrar a aula, que é a mesma dificuldade que ele tem no app de hoje."],
       d:"segui com a primeira ideia, a Home estilo resumo, que mostra o que mudou desde a última vez que a pessoa abriu o app. Pro Higor, isso pode ser uma venda nova ou um aluno esperando resposta. Pra quem só estuda, é a aula que ficou pela metade. Os elementos e componentes que continuaram iguais em ambas as situações aparecem mais pra baixo na tela do protótipo."},
-    {h:"Quatro direções visuais",b:[
-      "Com a estrutura escolhida, escrevi quatro direções e gerei os painéis com IA. Todos mostram a mesma tela com os mesmos textos, pra eu comparar só o visual. Usei a mesma matriz pra dar as notas.",
-      {boards:[["direcao-primeira-pagina","Painel com tela de celular, número grande em serifa e linhas finas de jornal","<b>Primeira página, 18 pontos.</b> O total do dia aparece em letra de manchete, com linhas finas de jornal entre os blocos."],["direcao-palco","Painel escuro com cartão de aula verde-azulado","<b>Palco, 17 pontos.</b> Fundo escuro. A cor do cartão da aula vem da capa do curso."],["direcao-carteira","Painel claro com cara de app de banco","<b>Carteira, 14 pontos.</b> Foi a mais clara de ler. Também foi a que mais parecia um app de banco qualquer."],["direcao-hora-do-dia","Painel com uma tela de manhã e outra de noite","<b>Hora do dia, 14 pontos.</b> A Home muda de luz e de ordem à noite, pra hora de estudar. Só que o Higor estuda de manhã."]]},
-      "A disputa ficou entre as duas primeiras, com um ponto de diferença. Fui de Primeira página porque o valor do dia é o que o Higor procura antes de tudo e ali ele é a maior coisa da tela. Nos painéis da Palco, as fotos de guitarra e de bastidor falavam mais de música do que de curso."],
-      d:"usar a Primeira página e pegar da Palco a cor do cartão da aula. No protótipo, o topo também ganhou o laranja da Hotmart."},
+    {h:"Os painéis que usei como ponto de partida",b:[
+      "Com a estrutura escolhida, faltava decidir a cara do app. Juntei referências visuais do onboarding, escrevi quatro direções e pedi pro ChatGPT gerar um painel de cada uma. A ideia era ter um ponto de partida rápido pra comparar caminhos, antes de investir tempo desenhando. Dei as notas com a mesma matriz.",
+      {boards:[["direcao-primeira-pagina","Painel com tela de celular, número grande em serifa e linhas finas de jornal","<b>Painel 1: Primeira página, 18 pontos.</b> O total do dia aparece em letra de manchete, com linhas finas de jornal entre os blocos."],["direcao-palco","Painel escuro com cartão de aula verde-azulado","<b>Painel 2: Palco, 17 pontos.</b> Fundo escuro. A cor do cartão da aula vem da capa do curso."],["direcao-carteira","Painel claro com cara de app de banco","<b>Painel 3: Carteira, 14 pontos.</b> Foi a mais clara de ler. Também foi a que mais parecia um app de banco."],["direcao-hora-do-dia","Painel com uma tela de manhã e outra de noite","<b>Painel 4: Hora do dia, 14 pontos.</b> A Home muda de luz e de ordem à noite, pra hora de estudar. Só que o Higor estuda de manhã."]]},
+      "O painel 1 ganhou por um ponto, porque nele o valor do dia é a maior coisa da tela, e é isso que o Higor procura antes de tudo. Mesmo assim, como dá pra ver, nenhum painel resolve bem o visual. As fotos parecem de banco de imagem, o painel 3 lembra um app de banco e o painel 2 fala mais de música do que de curso. O laranja da Hotmart quase some e, onde aparece em letra pequena, fica difícil de ler.",
+      "A IA me ajudou a chegar mais rápido em um caminho, mas o direcionamento visual do projeto final é meu. Foi aí que entraram a hierarquia, a tipografia, o contraste, as capas dos cursos e o cuidado pra tela ter a personalidade da Hotmart."],
+      d:"usar o painel 1 só como base e desenhar o resto a partir dele. Do painel 2, aproveitei a ideia de tingir o cartão da aula com a cor da capa. O topo laranja veio depois, já no protótipo, pra marca aparecer assim que o app abre."},
+    {h:"O sistema visual que montei pro protótipo",b:[
+      "Pra tela parecer da Hotmart, fui olhar como a marca aparece no site, na loja de apps e nas campanhas. Separei o que se repetia e transformei em um pequeno sistema visual, com as cores, a tipografia e os elementos que usei em todas as telas.",
+      {sys:1},
+      "Três escolhas fizeram mais diferença. O laranja aparece com função, pra mostrar vendas e a ação principal, e por isso chama a atenção pro que importa. O total do dia é o maior texto da tela, porque é a primeira coisa que o Higor procura quando abre o app. E, como a Hotmart tem fontes próprias, escolhi as gratuitas mais parecidas com elas."]},
     {h:"O que mudei depois de usar o protótipo",b:[
       "Essa foi a parte de maior refinamento. Montei o protótipo navegável no Claude Design e passei dias usando o app como se fosse o Higor, anotando o que me incomodava e ajustando detalhe por detalhe. Cada volta respondia uma pergunta e trazia outra: e se eu não vender nada hoje? E se eu quiser ver outras datas? Quem não é mágico vê o quê?",
       "Foi assim que o projeto cresceu pra além da Home. Pra responder um aluno direto do app, por exemplo, precisei desenhar a lista de perguntas e a tela de resposta. Na primeira versão dela, um toque já enviava a mensagem e não dava pra voltar atrás, o que é um risco pra quem responde com pressa antes de entrar no palco. Agora o Higor escreve, toca em Enviar e ainda pode desfazer.",
@@ -270,6 +297,11 @@ const kind={
   taps:()=>`<table><thead><tr>${t.th.map(x=>`<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${t.tb.map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table>`,
   study:()=>`<button type="button" class="back" data-perfil="estuda">Usar como quem só estuda</button>`,
   back:()=>`<button type="button" class="back" data-perfil="vende">${t.back}</button>`,
+  sys:()=>{const cor=(c,n,u,b)=>`<div><div class="cor${b?" br":""}" style="--c:${c}"></div><small><b>${n}</b><br>${u}</small></div>`;
+    return `<div class="sys"><div><h4>Cor</h4><div class="cores">${cor("#E73B00","Laranja","Vendas e ação principal")+cor("#FFCFC0","Pêssego","Contagens e avisos")+cor("#141414","Tinta","Texto e ilustração")+cor("#F4F2EE","Papel","Fundo dos blocos",1)+cor("#FFFFFF","Branco","Fundo das telas",1)}</div></div>
+    <div><h4>Tipografia</h4><div class="duo"><div><div class="fr">Oi, Higor</div><small>Fraunces, em títulos e números</small></div><div><div class="pj"><b>Fotografia com Celular</b>Curso online · Aula 3 de 8</div><small>Plus Jakarta Sans, no resto da interface</small></div></div></div>
+    <div><h4>Elementos da marca</h4><div class="duo"><div><div class="hoje">Vendido hoje<span><i>R$</i>480</span></div><small>O total do dia, no topo da Home</small></div><div><div class="bt">Entrar</div><small>Botão principal, com canto de 8 px</small></div></div></div>
+    <div><div class="chama"><img src="/hotmart/img/chama-contorno.png" alt=""><img src="/hotmart/img/chama-contorno.png" alt=""></div><small>O contorno da chama, usado no topo do perfil</small></div></div>`},
   note:x=>`<p class="note">${x}</p>`
 };
 const block=x=>{if(typeof x==="string")return `<p>${x}</p>`;const k=Object.keys(x)[0];return kind[k](x[k])};
